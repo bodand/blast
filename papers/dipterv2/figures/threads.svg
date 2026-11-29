@@ -1,0 +1,49 @@
+<svg xmlns='http://www.w3.org/2000/svg' style='font-size:initial;' class="pikchr" viewBox="0 0 444.619 484.56" data-pikchr-date="20260403102956">
+<path d="M16.56,247.68L98.928,247.68L98.928,190.8L77.328,169.2L16.56,169.2Z"  style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);" />
+<path d="M77.328,169.2L77.328,190.8L98.928,190.8"  style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);" />
+<text x="57.744" y="208.44" text-anchor="middle" font-family="monospace" fill="rgb(0,0,0)" font-size="125%" dominant-baseline="central">src1.c</text>
+<path d="M16.56,340.56L98.928,340.56L98.928,283.68L77.328,262.08L16.56,262.08Z"  style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);" />
+<path d="M77.328,262.08L77.328,283.68L98.928,283.68"  style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);" />
+<text x="57.744" y="301.32" text-anchor="middle" font-family="monospace" fill="rgb(0,0,0)" font-size="125%" dominant-baseline="central">src2.c</text>
+<circle cx="57.744" cy="354.96" r="2.16" style="fill:rgb(0,0,0);stroke-width:2.16;stroke:rgb(0,0,0);" />
+<circle cx="57.744" cy="365.04" r="2.16" style="fill:rgb(0,0,0);stroke-width:2.16;stroke:rgb(0,0,0);" />
+<circle cx="57.744" cy="375.12" r="2.16" style="fill:rgb(0,0,0);stroke-width:2.16;stroke:rgb(0,0,0);" />
+<path d="M16.56,468L98.928,468L98.928,411.12L77.328,389.52L16.56,389.52Z"  style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);" />
+<path d="M77.328,389.52L77.328,411.12L98.928,411.12"  style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);" />
+<text x="57.744" y="428.76" text-anchor="middle" font-family="monospace" fill="rgb(0,0,0)" font-size="125%" dominant-baseline="central">srcN.c</text>
+<path d="M2.16,154.8L2.16,482.4L113.328,482.4L113.328,154.8L2.16,154.8"  style="fill:none;stroke-width:2.16;stroke-linejoin:round;stroke:rgb(0,0,0);" />
+<text x="43.92" y="139.68" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">források</text>
+<circle cx="142.128" cy="307.8" r="2.16" style="fill:rgb(0,0,0);stroke-width:2.16;stroke:rgb(0,0,0);" />
+<path d="M98.928,208.44 L 101.088,208.44 Q 103.248,208.44 103.248,244.44 Q 103.248,280.44 122.688,294.12 L 142.128,307.8"  style="fill:none;stroke-width:2.16;stroke:rgb(255,0,0);stroke-dasharray:7.2,7.2;" />
+<path d="M98.928,301.32 L 101.088,301.32 Q 103.248,301.32 122.688,304.56 L 142.128,307.8"  style="fill:none;stroke-width:2.16;stroke:rgb(0,0,255);stroke-dasharray:7.2,7.2;" />
+<path d="M131.328,318.6L152.928,318.6L152.928,297L131.328,297Z"  style="fill:rgb(255,255,255);stroke-width:2.16;stroke:rgb(0,0,0);" />
+<path d="M148.428,297 L 148.428,293.4 Q 148.428,289.8 146.901,288.273 Q 145.373,286.745 143.933,286.745 Q 142.493,286.745 141.053,286.745 Q 139.613,286.745 138.086,288.273 Q 136.559,289.8 136.559,293.4 L 136.559,297"  style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);" />
+<circle cx="142.128" cy="307.8" r="2.16" style="fill:rgb(0,0,0);stroke-width:2.16;stroke:rgb(0,0,0);" />
+<polygon points="438.139,284.365 426.939,279.274 433.048,273.164" style="fill:rgb(255,0,0)"/>
+<path d="M214.128,264 L 224.31,253.818 Q 234.493,243.635 254.857,264 Q 275.222,284.365 295.587,264 Q 315.951,243.635 336.316,264 Q 356.681,284.365 377.045,264 Q 397.41,243.635 415.738,261.964 L 434.066,280.292"  style="fill:none;stroke-width:2.16;stroke:rgb(255,0,0);" />
+<polygon points="438.139,393.565 426.939,388.474 433.048,382.364" style="fill:rgb(0,0,255)"/>
+<path d="M214.128,373.2 L 224.31,363.018 Q 234.493,352.835 254.857,373.2 Q 275.222,393.565 295.587,373.2 Q 315.951,352.835 336.316,373.2 Q 356.681,393.565 377.045,373.2 Q 397.41,352.835 415.738,371.164 L 434.066,389.492"  style="fill:none;stroke-width:2.16;stroke:rgb(0,0,255);" />
+<path d="M228.528,313.68L375.984,313.68L375.984,278.4L228.528,278.4Z"  style="fill:none;stroke-width:2.16;stroke:rgb(255,0,0);" />
+<text x="302.256" y="296.04" text-anchor="middle" fill="rgb(255,0,0)" font-size="125%" dominant-baseline="central">MatchFinder</text>
+<path d="M228.528,422.88L375.984,422.88L375.984,387.6L228.528,387.6Z"  style="fill:none;stroke-width:2.16;stroke:rgb(0,0,255);" />
+<text x="302.256" y="405.24" text-anchor="middle" fill="rgb(0,0,255)" font-size="125%" dominant-baseline="central">MatchFinder</text>
+<polygon points="228.528,296.04 216.606,299.08 217.547,290.492" style="fill:rgb(255,0,0)"/>
+<path d="M142.128,307.8 L 156.528,307.8 Q 170.928,307.8 177.87,299.527 Q 184.812,291.253 203.807,293.333 L 222.802,295.413"  style="fill:none;stroke-width:2.16;stroke:rgb(255,0,0);stroke-dasharray:7.2,7.2;" />
+<polygon points="228.528,405.24 217.217,410.08 216.823,401.449" style="fill:rgb(0,0,255)"/>
+<path d="M142.128,307.8 L 156.528,307.8 Q 170.928,307.8 179.68,357.434 Q 188.432,407.069 205.603,406.286 L 222.774,405.502"  style="fill:none;stroke-width:2.16;stroke:rgb(0,0,255);stroke-dasharray:7.2,7.2;" />
+<path d="M134.496,82.08L268.992,82.08L268.992,46.8L134.496,46.8Z"  style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);" />
+<text x="201.744" y="64.44" text-anchor="middle" fill="rgb(0,0,0)" font-size="125%" dominant-baseline="central">callExpr(...)</text>
+<path d="M283.392,82.08L374.112,82.08L374.112,46.8L283.392,46.8Z"  style="fill:none;stroke-width:2.16;stroke:rgb(0,0,0);" />
+<text x="328.752" y="64.44" text-anchor="middle" fill="rgb(0,0,0)" font-size="125%" dominant-baseline="central">decl(...)</text>
+<path d="M120.096,32.4L120.096,96.48L388.512,96.48L388.512,32.4L120.096,32.4"  style="fill:none;stroke-width:2.16;stroke-linejoin:round;stroke:rgb(0,0,0);" />
+<text x="193.133" y="17.28" text-anchor="middle" fill="rgb(0,0,0)" dominant-baseline="central">keresett minták</text>
+<polygon points="201.744,82.08 210.839,90.3655 203.149,94.3029" style="fill:rgb(255,0,0)"/>
+<path d="M302.256,278.4L204.369,87.2071"  style="fill:none;stroke-width:2.16;stroke:rgb(255,0,0);stroke-dasharray:2.16,7.2;" />
+<polygon points="328.752,82.08 331.492,94.0743 322.93,92.9187" style="fill:rgb(255,0,0)"/>
+<path d="M302.256,278.4L327.982,87.7882"  style="fill:none;stroke-width:2.16;stroke:rgb(255,0,0);stroke-dasharray:2.16,7.2;" />
+<polygon points="201.744,82.08 213.013,87.0169 206.988,93.2096" style="fill:rgb(0,0,255)"/>
+<path d="M302.256,387.6 L 302.256,380.4 Q 302.256,373.2 364.61,337.2 Q 426.964,301.2 316.418,193.648 L 205.872,86.0966"  style="fill:none;stroke-width:2.16;stroke:rgb(0,0,255);stroke-dasharray:2.16,7.2;" />
+<polygon points="328.752,82.08 337.406,90.8255 329.522,94.3593" style="fill:rgb(0,0,255)"/>
+<path d="M302.256,387.6 L 302.256,380.4 Q 302.256,373.2 364.61,337.2 Q 426.964,301.2 379.036,194.268 L 331.108,87.3362"  style="fill:none;stroke-width:2.16;stroke:rgb(0,0,255);stroke-dasharray:2.16,7.2;" />
+</svg>
+

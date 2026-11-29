@@ -1,0 +1,10 @@
+use <std4.c4a>
+
+let add/2 { |a b| a + b }
+
+let f/2 { |a b| add (a * a) (b * b) }
+
+io_print f 1 2
+io_print "
+"
+

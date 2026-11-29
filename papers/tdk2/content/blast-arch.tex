@@ -13,7 +13,7 @@ Minden konkrét szintaktikai elem, egy olyan függvény, amelyik maga is egy blo
 Ezek a blokkok azok, amelyek képesek lesznek arra, hogy előállítsanak egy olyan szöveges ASTMatcher leírást, amelyiket után lehetséges a végrehajtó réteg számára átadni.
 
 Ez a logika valamelyes hasonlít olyan SQL generátor eszközökre, amelyek a gazdanyelv függvényein keresztül állítanak elő SQL lekérdezéseket.
-Ilyen \pl a Ruby on Rails keretrendszer ActiveRecord objektum--relációs leképező könyvtára által használt ARel könyvtár \todo{Cite RoR's AR}.
+Ilyen \pl a Ruby on Rails keretrendszer ActiveRecord objektum--relációs leképező könyvtára által használt ARel könyvtár \cite[ActiveRecord::ARel]{RailsRails2026}.
 
 Ehhez a belső függvények általában 5 paraméterrel dolgoznak, de kettő fontos: a jelenlegi ASTMatcher példányokat leíró függvények listája ({\tt ms}) és a találatokat kezelő kódrészletek listája ({\tt hs}).
 A többi paramétert néha nem használják fel -- mint az alábbi példában sem az {\tt any} nevű paramétert.
@@ -21,22 +21,87 @@ Ebbe a két paraméterbe azonban, megfelelő módon átadva azokat vagy belső s
 A folyamat végén egy olyan dinamikus hívás áll, amelyik az {\tt ms} listából sztringeket, az {\tt hs} listából pedig kezelő objektumokat kap.
 Utóbbiakat a következő szakasz tárgyalja, mivel nagy részben a C++ kód konverzióját veszi igénybe a C4 futtatókörnyezetbe.
 
-\Aref{lst:blast-call}.~listázás valósítja meg azt a \cfn call/1 függvényt, amelyik a függvényhívás kifejezéseket teszi lehetővé megkeresni \pl a {\tt any call expression} C4 kifejezésben.
+\Aref{lst:blast-call}.~listázás mutatja meg azt a \cfn call/1 függvényt, amelyik a függvényhívás kifejezéseket teszi lehetővé megkeresni \pl a {\tt any call expression} C4 kifejezésben.
 Ezen a lényegi része az előbb bemutatott elemeknek látszik: a külső függvény átveszi a belső függvény \pl az \cfn expression/0 még ki nem értékelt értékét, és egy olyan blokk érték formájában adja vissza, amelyik meghívja azt.
 Ennek továbbadja az alap 5 paramétert, amelyből a saját {\tt "callExpr"} értékkel felül ír egyet: ez fogja a tényleges \cfn expression/0 kódjában az alapértelmezett {\tt "expr"} részt lecserélni.
 A {\tt body} a \cfn such/2 függvény szűrői lehetnek, míg a {\tt bondage} a \cfn bound/2 függvény (vagy az ekvivalens operátor) által hozzá kötött elnevezése az \gls{AST} elemnek.
 
-\begin{lstlisting}[label={lst:blast-call},caption=Példa a blAST \gls{eDSL} megvalósításából]
+\begin{lstlisting}[label={lst:blast-call},caption=Példák a blAST \gls{eDSL} megvalósításából]
 let +call/1 { |m| { |ms hs any body bondage|
 	&(m)/5 ms hs "callExpr" body bondage
 }}
+
+let +bound/2 { |name obj| { |ms hs x y any|
+	# 5 paraméter, amelyből az ötödikben beállítja a nevét a résztalálatnak
+	&(obj)/5 ms hs x y
+		str_cat str_cat
+		'.bind("' name '")' # <expr>.bind("név") lesz, ami hozzáfűzés után előáll
+}}
+
+let -static_returning_node/1 { |str| { |ms hs|
+	# A cons-al itt gyakorlatilag két értéket adunk vissza:
+	#  az új szöveget tartalmazó listát, és a módosítatlan hs-t.
+	cons
+		cons str nil
+		hs
+}}
+
+# Az alábbi függvények mind konstans szövegeket alkotnak az ASTMatcher számára
+let +auto         \static_returning_node "hasAutomaticStorageDuration()"
+let +static       \static_returning_node "hasStaticStorageDuration()"
+let +global       \static_returning_node "hasGlobalStorage()"
 \end{lstlisting}
 
 Ennek a felépítésnek köszönhető a könnyű komponálhatósága az egyes lekérdezéseknek, amit az előző szakasz végén be is mutattam.
 Mivel egy adott szintaktikai elem egyedüli feladat, hogy egy olyan függvényt adjon vissza, amelyik megfelel hívó kód elvásárainak, így a publikus függvények szabad komponálásán keresztül ez teljesül.
 
-A \cfn blast/2 függvény összesen csak ezt a hívási láncot kezdeményezi, majd a létrejött kereső és kezelő listákat átadja a natív kód számára, amelyik végrehajtja azt.
-Ehhez nyilván az általa kapott AST definíciót is továbbadja.
+\subsubsection*{Példa egy blAST program értelmezésére}
+
+\begin{lstlisting}[caption={Konkrét blAST példa},label={lst:example}]
+let memcall \anyOf (named "malloc"), (named "calloc"), nil
+blast ast
+match into diagnostic "memory allocator call"
+	such call expression
+	that calls
+	  such function declaration that is memcall
+end_blast
+\end{lstlisting}
+
+A blAST \gls{eDSL} működésének megértését könnyítendő, \aref{lst:example}.~lista kódjának felépítését végigvezetem.
+Ez az előzőekben már látott \cfn memcall/0 függvényt használja.
+
+A kezdésként a \cfn blast/2 függvény létrehoz két üres listát, és ezekbe kezdi el felépíteni a mintákat és találatokat kezelő függvényeket.
+Ezeket átadva, meghívja a második paraméterét: ezek lesznek a láncolata az egyes \cfn match/3 függvényeknek. 
+
+Amint az itt nem mutatott \cfn match/3 függvény a kezelő függvényt eltárolta (ez egy egyszerű lista hozzáfűzés), meghívja a második paraméterét: ez a \cfn such/2 ebben az esetben.
+Itt kezdődik az a része a programnak, amelyik C4 függvényeken keresztül egy sztringet épít fel.
+Ez lesz az az ASTMatcher kifejezés, amelyiken a tényleges keresést fogja végrehajtani.
+
+Amikor a \cfn such/2 függvényt meghívja a \cfn match/3 a feladata, hogy előállítson az {\tt ms} listába egy kereső kifejezést, és opcionálisan a {\tt hs} listába egy kezelő objektumot.
+Így ilyenkor meghívja a két listával a második paraméterét: ez meghívja a magában tárolt blokkokat.
+Ezek a blokkok rekurzívan hívják egymást, és egyesével előállítják belülről kívülre a megfelelő ASTMatcher kifejezést.
+Ezzel látszik, hogy igazából a \cfn that/1 függvény is teljesen opcionális, mint az előbb már említett \cfn is/1.
+
+Eszerint a konkrét kód a rekurzióból visszafele így értékelődik ki:
+a \cfn memcall/0 függvény, mivel maga is csak függvényeket ad vissza, és nem rendelkezik semmi speciális logikával, így csak a belső függvényeivel ekvivalens viselkedésű.
+Az \cfn named/1 esetekből ,,{\tt hasName("malloc")}'' és ,,{\tt hasName("calloc")}'' áll elő.
+Ezekbe az \cfn anyOf/1 lépett be, így amikor a paraméterként kapott listának két eleme ezeket előállította, becsomagolja a saját logikája szerint a ,,{\tt anyOf(hasName("malloc"), hasName("calloc"))}'' kifejezésbe.
+Ezt már maga a belső \cfn such/2 hívta, így a kapott érték továbbadódik az első paraméterének: ez készíti el a {\tt function declaration} hívásokból a ,,{\tt functionDecl(...)}'' kifejezést, amelyiknek a belsejében az előző kifejezés áll.
+A megelőző lépés a \cfn calls/1 függvénybe kerül, amelyik a belső \cfn such/2 kimenetét felhasználva, becsomagolja azt egy ,,{\tt callee(...)}'' kifejezésbe.
+Végül a külső \cfn such/2 végrehajtja ugyan azt, amit a belső: első paraméterének átadja a második sztring alakját.
+Egy extra lépésként a legkülső kifejezés egy szintetikus nevet is kap, ami alapján hozzá lesz rendelve a \cfn match/3 első paraméterében kapott kezelő függvény.
+Ezzel együtt lesz a végeredmény kifejezés, amelyik \aref{lst:clangast}.~listában látszik.
+
+A több minta és kezelő megoldására egy egyszerű trükköt vet be a blAST \gls{eDSL}.
+A \cfn match/3 eddig nem említett harmadik paramétere a következő kereső vagy kezelő függvény.
+Ebbe csak rekurzívan továbbhív, úgy, hogy az előállított elemek már a listákban szerepelnek.
+Így amikor a további elemek állnak elő, azok már nem egy üres listához, hanem egy egy eleműhöz adják hozzá az új mintákat.
+A láncot a \cfn end\_blast/0 zárja, amelyik a listákból natív C tömböket csinál és azokkal meghívja a natív keresést megvalósító függvényt.
+
+\begin{lstlisting}[caption={A kiértékelt eDSL kifejezés},label={lst:clangast}]
+callExpr(callee(functionDecl(anyOf(hasName("malloc"), hasName("calloc")))))
+	.bind("_1793208694558952513139915879421888CAUZCQKA")
+\end{lstlisting}
 
 \subsection{A konverziós réteg}
 
@@ -75,9 +140,9 @@ Itt azonban problémás, mert a tényleges {\tt ASTUnit} objektumot a C4 \gls{GC
 
 \begin{figure}[htb]
 \centering
-\includegraphics[width=.67\linewidth]{figures/smart.pdf}
+\includegraphics[width=.5\linewidth]{figures/smart.pdf}
 \vskip1em
-\includegraphics[width=.67\linewidth]{figures/gc.pdf}
+\includegraphics[width=.5\linewidth]{figures/gc.pdf}
 \caption{A Clang \gls{RAII} értékek \gls{GC} alá helyezése}
 \label{fig:raii2gc}
 \end{figure}
@@ -135,7 +200,7 @@ Ez látszik \aref{fig:threads}.~ábrán: minden szál a következő forrásfájl
 
 \begin{figure}
 \centering
-\includegraphics[width=.7\linewidth]{figures/threads.pdf}
+\includegraphics[width=.55\linewidth]{figures/threads.pdf}
 \caption{A blAST szálak összedolgozása}
 \label{fig:threads}
 \end{figure}

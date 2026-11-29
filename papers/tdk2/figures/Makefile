@@ -1,4 +1,6 @@
-PICS := smart.pikchr gc.pikchr threads.pikchr
+PICS := smart.pikchr gc.pikchr threads.pikchr ast.pikchr \
+		ffm.pikchr ssa.pikchr bad-memory.pikchr bits.pikchr \
+		fn-mem.pikchr package-mem.pikchr
 SVGS :=
 PNGS :=
 PDFS := $(PICS:.pikchr=.pdf) $(SVGS:.svg=.pdf) ${PNGS:.png=.pdf}

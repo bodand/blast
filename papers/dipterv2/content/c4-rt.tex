@@ -1,0 +1,253 @@
+% !TeX spellcheck = hu_HU
+% !TeX encoding = UTF-8
+% !TeX program = xelatex
+%----------------------------------------------------------------------------
+\section{A C4 futtatókörnyezet}\label{sec:c4:rt}
+%----------------------------------------------------------------------------
+
+Bár maga a C4 megvalósításom natív kódként fut (esetleg \gls{JIT} támogatással), vannak olyan megvalósítással kapcsolatos részek, amelyeket a fordítóban nem lehetséges teljesen megvalósítani -- futás idejű támogatás kell hozzá.
+Ezekről szól ez az alfejezet.
+
+\subsection{A dinamikus típusok kezelése}\label{subsec:c4:rt:types}
+
+\Aref{sec:c4:desc}.~fejezet leírása alapján a C4 nyelv dinamikusan típusos.
+Ez azt jelenti, hogy fordítási időben nem ismertek a tényleges típusai a használt objektumoknak, hanem futás közben derül ki, hogy mi található egy változóban.
+A direkt módon futtatható \un ,,szkript'' nyelvek többségének ez a típusozása.
+Ilyenre példa a Perl, Ruby és Python nyelvek.
+
+A dinamikusan típusos nyelvek közös megvalósítási elemei, hogy rendelkeznek egy általában statikusan típusos nyelven (\pl C) megadott adatszerkezettel, amelyik a dinamikus típust kezeli a futtatókörnyezet számára.
+Ennek megvalósításának három verziója terjedt el.
+Az első kettővel kapcsolatban bemutatom a problémákat, majd részletesen tárgyalom a harmadik, általam is használt lehetőséget.
+
+Első, hogy valamilyen általános ősosztályt leíró mutatót használ a rendszer és objektum\-/orientált technikákkal kezeli a típusok között fellépő különbségeket.
+Ilyen a CPython által használt {\tt PyObject} objektum, amiket mutatóként ad át futás közben a különböző meghívott metódusok számára.
+
+Ez a megoldás szép, de hatékonysági problémákba ütközhet, hiszen minden objektum eléréséhez a mutatót követni kell a memóriában, hogy a mutatott értéket fel lehessen használni.
+A memória elérés pedig nagyságrendileg lassabb, mint a processzor regisztereiben dolgozni.
+Emellett megvan az a hátránya, hogy minden objektumba csomagolva kerül tárolásra.
+Komplexebb osztályok esetében ez nem kifejezetten probléma, viszont olyan alapvető típusoknál, mint egy 32 bites egész szám vagy egy {\tt double} lebegő pontos szám, ez jelentős memóriatöbblettel járhat.
+Ennek a konkrét mértéke megvalósítástól függ.
+
+A másik lehetőség az úgy nevezett \gls{NaN} dobozolás (\gls{NaN} boxing) és mutató címkézés (pointer tagging).
+Bár ez két technika, igazából alapelvben ugyanazon módszerre alapszanak: egy másik adattípus szabadon hagyott bitjeit használják fel extra adatok tárolására.
+A \gls{NaN} dobozolás technikát használja a SpiderMonkey JavaScript motor a Firefox böngésző alatt, a mutató címkézést pedig a V8 JavaScript motor a Chrome/Chromium böngészők és NodeJS platform alatt.
+
+A \gls{NaN} dobozolás egy IEEE 754 \cite{IEEEStandardFloatingPoint2019} \gls{NaN} értékének kihasználatlan bitjeit, míg a mutató-címkézés a mutató igazításából eredő alsó biteket használja erre a célra.
+A \gls{NaN} dobozolásban az előjel és a mantissza bitjei válnak felhasználhatóvá, ami összesen egy 64-bites {\tt double} érték esetén 53 bitnyi szabad tárhely; ebből le kell foglalni valamennyit a típus tárolására.
+Ezzel szemben mutató címkézésnél tipikusan az alsó 3 bit használható fel szabadon egy 64-bites architektúránál -- mert a mutatók igazítása 8 -- ez azonban felülírható megfelelő módon foglalt memória használatával, így ez az érték módosítható, de így is kevesebb a szabad bit, mint az előbbi technikánál.
+
+A C4 esetén egy jól használható megoldás lehetne a \gls{NaN} dobozolás, hiszen csak 4 biten el lehet tárolni az aktív típust.
+Emiatt \aref{fig:bits}.~ábrán látható kiosztással megvalósított alap C4 adat típus egy jól működő, memória-hatékony megvalósítás lehetne.
+
+\begin{figure}[htb]
+    \centerline{\includegraphics[width=\linewidth]{figures/bits.pdf}}
+    \caption{A C4 által használt 64-bites {\tt double} bitjeinek kiosztása}\label{fig:bits}
+\end{figure}
+
+Ennek a megoldásnak további előnye lenne, hogy {\tt double} értékeket is tud egy az egyben tárolni extra memóriaigény nélkül.
+Hátránya, hogy olyan processzorokon, amelyeken 5-szintű lapozás (5-level paging) van használatban \cite{intelcorporation5LevelPaging5Level2017} nem egyszerűen használható, mert a szabadon maradt bitekben nem lehetséges eltárolni egy mutatót.
+Utóbbi csak pár szerver és munkaállomás kategóriájú X86-64 (Intel és AMD \cite[8.2.~szekció]{advancedmicrodevicesincHighPerformanceToolchain2023} is rendelkezik megvalósítással) processzorra terjed ki és ráadásul explicit módon be kell kapcsolni ezeken a rendszereken is, hogy hatályban legyen.
+Ellenben asztali számítógépek környezetében hatékonyság szempontjából egy hasznos tulajdonság {\tt double} értékek natív kezelése indirekciót elkerülő módon.
+
+Ami miatt nem lehetett ezt így megvalósítani az a \gls{GC} volt.
+Egy régebbi verzióban ilyen módú megvalósítással \cite{bodorAltalanosCeluProgramnyelv2025} tapasztalhatóak voltak problémák, amikor a \gls{GC} viselkedése futásidejű hibákhoz vezetett.
+A memória bejárása során a \gls{GC} algoritmus azokat a mutató értékeket keresi, amelyeken keresztül elérhetőek egyes objektumok memóriaterületei, hogy kiszámolja, melyikeket lehetséges kitakarítani.
+Ha a konkrét mutató értéke azonban egy valamilyen szinten obfuszkált módon látható a memóriában, így a kész módon elérhető \gls{GC} könyvtár nem mindig ismeri fel, hogy egyáltalán egy mutató értékről van szó és hogy ténylegesen hova mutat.
+
+\subsubsection{Címkézett unió}\label{ssubsec:c4:rt:types:sum}
+
+Az utolsó módszer a címkézett unió ({\sl tagged union}) vagy összegtípus ({\sl sum type}) használata.
+A címkézett unió kifejezés elsődlegesen az alacsonyabb szintű, C jellegű nyelveknél gyakori, ahol ténylegesen manuálisan kerül megvalósításra külön a {\it címke} és az {\it unió}.
+Magasabb szintű, funkcionális nyelvekben ahol elsődlegesen az adott alternatívák alapján automatikusan szokás ezt a fordítónak kezelni, az összegtípus név elterjedt.
+Erre is van sok precedens, ilyen \pl Perl számára az {\tt SV}, míg a Tcl-nek a {\tt Tcl\_Obj} típusa.
+
+Az általános naiv megvalósítása egy összegtípusnak azonban memória pazarló.
+Tegyük fel, hogy a tárolt adatot egy 64-bites szám bitjeibe belekódolt mezőben tároljuk és mellette egy 8 bites mezőben azt, hogy mi a típusa annak, amit jelenleg tárolunk.
+Utóbbival -- ha előjel mentes számként értelmezzük -- 255 darab különböző típust tudunk megkülönböztetni.
+Ha ez kevésnek tűnik, akár még 32 bittel is valamennyire érvényes a példa, bár kevésbé drasztikus a kapott eredmény.
+
+A 8 bit választása példának azonban nem véletlenszerű.
+Amellett, hogy jól szemlélteti a bemutatni kívánt problémát, a jelenlegi felhasználási helyzetben egy valós és használható érték.
+Abból eredően, hogy a C4 nyelvben nem lehetséges külön típusokat bevezetni olyan módon, hogy az a nyelv futtatókörnyezete számára változást okozzon, nincs szükség nagy méretű típusjelölő mezőre.
+Mivel minden C4-ben létrehozott ,,típus'' valamilyen konstruktor függvény által visszaadott megfelelő interfésszel rendelkező blokk (gyakran closure), így ezek mind egy típusnak látszanak a bitek szintjén: egy meghívható blokk.
+Emiatt összesen 4 különböző értékre van szükség a típus elkódolásához, amihez igazából 2 bitre van csak szükség. 
+A byte\footnote{Egy byte-ról a példa kedvéért felteszem, hogy az adott rendszeren, 8 bit.} alapú címzés és az esetleges bővíthetőség lehetősége miatt azonban, a példa mégis 8 bitet használ.
+
+Az eddig felvezetett probléma pedig a következő: a 64-bites szám mérete 8 byte, és az igazítása (alignment) is általában 8 byte.
+A 8-bites szám 1 byte, és az igazítása is 1 byte.
+Ezeket az igazítási feltételeket érdemes figyelembe venni, különben vagy jóval lassabb lesz az olvasás az adott memória címről, vagy szimplán nem is megengedett (a konkrét processzor architektúrájától függően).
+Így viszont, ha ezekből képzünk valami struktúra jellegű objektumot, akkor a 8 byte-os igazítás miatt kitöltő (padding) byte-okra van szükség, különben a 64-bites szám nem tudna 8 byte-os határon kezdődni.
+Emiatt a teljes struktúra 128 bit memóriát foglal a ténylegesen használt 72 bit helyett, azaz a teljes memória majdnem felét elpazarolja.
+Máshogy megfogalmazva, kicsivel kevesebb, mint kétszer annyi memóriát foglal minden ilyen formájú naiv összegtípus, mint amire ténylegesen szüksége van.
+Ezt a helyzetet szemlélteti \aref{fig:bad-mem}.~ábra.
+Nyilván még rosszabb eredményt kapunk, ha csak 3 bit értékes adattal számolunk, de ez már nem változtat lényegesen a hatékonyság fokán, és véleményem szerint, átlag számítógépek esetén byte méretű memória alá menni ilyen fajta optimalizációkkal nem kifizetődő.
+
+\begin{figure}[htb]
+    \centerline{\includegraphics[width=.7\linewidth]{figures/bad-memory.pdf}}
+    \caption{A naiv összegtípus memóriakihasználtságának ábrázolása}\label{fig:bad-mem}
+\end{figure}
+
+Ezt a memória kihasználási problémát úgy próbálja orvosolni a rendszer, hogy három teljes 64-bites számba tárolva kódol mindent, amire szüksége van a rendszernek egy objektumról.
+Ez a módszer több adatot is tárol helyben, mint az alap 64 bites érték lenne az előzőek alapján, hogy a pazarolt adatok arányát csökkentse.
+Emellett explicit felhasználja a teljes területet, és nem kitöltő bitekre használja: így a teljes tartományt két 32 bites és két 64 bites részre osztja fel.
+Az első 32 bit az, amelyik nem kerül teljesen kihasználásra, és igazából 24 bit itt elpazarolódik, de a teljes arányhoz kisebb volta mellett, ez még abszolút is kevesebb, mint az 56 bit.
+
+Ehhez egy dupla unió alapú megoldást használ: az első unió, amelyik a 64. biten kezdődik, a konkrét értéket tárolja választva egy típus nélküli mutató ({\tt{\bf void}*}), és a 64 bites egész vagy lebegőpontos szám között.
+Ezek közül egy egyszerű {\tt c4\_datum\_type} alapú típus mező alapján dönt a rendszer.
+Ez az első 32 bitet foglalja le a struktúrában.
+
+\begin{lstlisting}[language=c,label=lst:c4type,caption={A C4 típust tároló felsorolt típusa}]
+enum c4_datum_type {
+	C4_Integer  = 0,
+	C4_Thunk    = 1,
+	C4_Float    = 3,
+	C4_String   = 4,
+	C4_Block    = 5,
+	C4_Nil      = 6,
+	C4_External = 7
+};
+\end{lstlisting}
+
+A következő 32 bit egy méretet tárol, ami az opcionálisan utolsó mezőben látható tömbhöz tartozik.
+Emellett, ha a típus \aref{lst:c4type}.~ábrán látható külső típus ({\tt C4\_External}), akkor az altípust tárolja.
+Egyéb állásokban az értéke nem definiált, bár a gyakorlatban 0.
+
+A második unió hármas feladatot lát el.
+Ha az objektum típusa sztring, akkor annak hosszát tárolja, a lezáró nulla byte nélkül.
+Ha egy \un thunk (kiértékeletlen számítás, \ld következő szakasz), akkor a paraméterek tömbjét tárolja.
+Az előbb már említett mező ennek a mérete.
+Ha pedig egy külső típus, akkor egy \un mágia tárolót.
+
+\subsubsection*{Külső típusok}\label{ssubsec:external}
+
+Az előzőekben már említve lettek az \un külső típusok.
+Ezek azon értékek típusai, amelyeket a C4 rendszer nem ismer, hanem a különböző C szintű bővítmények adják hozzá a futás közben.
+
+Ennek a célja, hogy lehessen úgy saját elemeket bevezetni egyes \gls{DSL} megvalósításokhoz, hogy ne kelljen ezeket előre ismerni.
+Ilyenkor egy mutató értéket kell belerakni az első unióba, és jelezni, hogy külső típusról van szó.
+
+Megadandó egy \un altípus is, amelyiket a C4 környezettől lehetséges elkérni első használatkor, ami a futás idejére egyedi lesz.
+Ez segít a futás közbeni típusok megkülönböztetésében, hogy két külső típust az egyes könyvtárak meg tudjanak különböztetni.
+
+\paragraph{Mágikus típusok}
+
+Alapvetően minden típus viselkedése azonos.
+Azonban valamelyes polimorfikus viselkedést jó lenne biztosítani a külső típusok számára, hogy valamely extra viselkedéssel rendelkezzenek.
+Például egyenlőség szempontjából: ha egy külső típus nem tudja megadni a saját egyenlőség definícióját, akkor csak mutató egyezéskor lesz egyenlő.
+
+Erre a {\tt magic} mező nyújt megoldást: egy sztring alapján lehetséges megadni egy függvényt, mint kulcs--érték párt.
+Ezt egyes elemek, mint \pl az egyenlőség operátor megvalósítása, megnézik, hogy található-e megfelelő kulcs alatt egy függvény, majd azt hajtják végre, ha igen.
+A neve alapvetően a Perl implementáció {\tt MAGIC} struktúrájára utal és arra, hogy a C4 kód számára mágikus módon más viselkedést nyújtó típusokat eredményez.
+
+\subsection{Folytatás alapú, lusta kiértékelés}
+
+A C4 nyelv immutábilis és lusta kiértékelésű.
+Előbbi miatt gyakran rekurzív megoldásokat lehetséges megadni egyes feladatokra.
+Emiatt kiemelkedően fontos, hogy a konkrét rendszer a lehető legjobban támogassa a rekurziót.
+Ennek konkrét esete már az előző szakaszban az \cfn if/3 bemutatása alapján látszik: ha minden elágazás egy extra stack keretet épít, akkor minden program annak maximális kihasználásáig tud működni, és utána garantáltan stack túlcsordulás ({\sl stack overflow}) alapú hibára fut.
+A nem jobb-rekurzív ({\sl tail recursive}) megoldások a mostani rendszer alatt is lineáris memóriaigénnyel rendelkeznek, de ezt nem a stackből veszik, így sokkal nagyobb mélységek kezelésére képesek.
+A jobb-rekurzió viszont még így is konstans, így ha lehetőség van, érdemes megpróbálni így írni függvényeket, ha lehetséges.
+
+Ennek a megoldása a Haskell által is alkalmazott folytatás alapú kiértékelés (\gls{CPS}).
+Alapvető ötlete, hogy minden függvény egy extra paramétert kap (gyakran ,,k'' néven), amelyiket végső pozícióban meghívja, és így sose tér gyakorlatilag vissza.
+Ez az a folytatás ({\sl continuation}), mert ez lesz a folytatása a függvénynek.
+
+Ez szükségtelenné teszi a natív C stack használatát, hiszen minden függvényhívás egy {\tt\bf CALL} vagy {\tt\bf JAL} utasításból egy primitív, jelöletlen {\tt\bf JMP} vagy {\tt\bf BA} utasítással lecserélhető.
+Emiatt, gyakorlatilag minden függvény saját magának ,,kifordítottja'' lesz, ahogy a Wikipédiáról vett \ref{lst:cps}~.listában is látható: a külső függvények kerülnek a kiértékelendő kifejezés belsejébe, hiszen azokat kell előbb továbbadni.
+
+\begin{figure}[htb]
+	\centering
+	\begin{minipage}{.45\linewidth}
+		\begin{lstlisting}[language=lisp, basicstyle=\ttfamily\footnotesize]
+(define (pyth x y)
+	(sqrt (+ (* x x) (* y y))))
+\end{lstlisting}
+	\end{minipage}%
+	\hfill
+	\begin{minipage}{.45\linewidth}
+		\begin{lstlisting}[language=lisp, basicstyle=\ttfamily\footnotesize]
+(define (pyth& x y k)
+	(*& x x (lambda (x2)
+		(*& y y (lambda (y2)
+			(+& x2 y2 (lambda (x2py2)
+				(sqrt& x2py2 k))))))))
+\end{lstlisting}
+	\end{minipage}
+	\caption{A \gls{CPS} bemutatása Scheme nyelven \cite{cpsWikipedia2004}}\label{lst:cps}
+\end{figure}
+
+Ez azonban csak az immutábilitásból eredő problémát oldja meg.
+A lusta kiértékelés még ennyiből nem következik -- ez eddig csak egy ekvivalens szorgos ({\sl eager}) kiértékelési forma a direkt kifejezésekhez.
+Ehhez be kell vezetni a kiértékeletlen kód futásidejű reprezentációját.
+\Aref{lst:c4type}.~listában már látható volt a ,,{\tt C4\_Thunk}'' érték, ez ennek felel meg.
+
+Amikor egy paramétert továbbad a C4 egy függvénynek, akkor a lusta kiértékelés miatt nem kiszámolja azt, hanem egy kiértékeletlen kifejezést reprezentáló \un thunk objektumot állít elő.
+Ezt végül használatkor kiértékeli az azt használni kívánó kódrészlet.
+
+Az alábbi részletben látszik, hogy a tényleges feldolgozást ez is megfordítja.
+Mivel a belső függvények thunk objektumait kell előre létrehozni, így az AST szerinti sorrendet kapjuk vissza: elsőként a külső thunk objektumok jönnek létre, majd az átadott értékek tömbökben való átadása.
+Emiatt a dupla megfordítás miatt, a feldolgozás egyszerűbb lesz, mintha csak az egyik transzformációt hajtanánk végre.
+
+Egy függvény tényleges transzformációjáról példaként az alábbi két kódrészlet szolgál.
+Az első két egyszerű C4 függvényt definiál, majd a következő azok közül az \cfn f/2 LLVM \gls{IR}-be transzformált alakját mutatja.
+Erről a debugoláshoz szükséges annotációk és igazítás ({\sl alignment}) indikáló részei az \gls{IR}-nek el lettek hagyva, az olvashatóság megkönnyítéséért.
+Az egyes lépések kommentekben fel lettek tüntetve a kódban.
+
+\begin{lstlisting}
+use <std4.c4a>
+let add/2 { |a b| a + b }
+let f/2 { |a b| add (a * a) (b * b) }
+\end{lstlisting}
+
+\begin{lstlisting}[language=llvm]
+define tailcc void @q1Ns1Nf2EE(ptr %argv, ptr %K) {
+entry:
+	; az `a' paraméter megkeresése (a = load argv[0])
+	%0 = getelementptr ptr, ptr %argv, i64 0
+	%a = load ptr, ptr %0
+	; a `b' paraméter megkeresése (b = load argv[1])
+	%1 = getelementptr ptr, ptr %argv, i64 1
+	%b = load ptr, ptr %1
+	
+	; az add/2 paraméter tömbje, thunk-ja nincs, mert direkt hívjuk lent
+	%add.argv = call tailcc ptr @_c4_allocate_array(i64 2, i64 8)
+	
+	; Az első (*)/2 thunkja
+	%"*.thunk" = call tailcc ptr @_c4_make_thunk(ptr @q1No1Nt2EE)
+	
+	; Az első (*)/2 thunk paramétereinek beállítása [a, a] tömbre
+	%"*.argv" = call tailcc ptr @_c4_allocate_array(i64 2, i64 8)
+	%2 = getelementptr ptr, ptr %"*.argv", i64 0
+	store ptr %a, ptr %2
+	%3 = getelementptr ptr, ptr %"*.argv", i64 1
+	store ptr %a, ptr %3
+	call tailcc void @_c4_set_thunk_args(ptr %"*.thunk", ptr %"*.argv", i32 2)
+	
+	; Az add/2 argv első paraméterének az első (*)/2 re állítása
+	%4 = getelementptr ptr, ptr %add.argv, i64 0
+	store ptr %"*.thunk", ptr %4
+	
+	; A második (*)/2 thunkja
+	%"*.thunk1" = call tailcc ptr @_c4_make_thunk(ptr @q1No1Nt2EE)
+	
+	; A második (*)/2 thunk paramétereinek beállítása [b, b] tömbre
+	%"*.argv2" = call tailcc ptr @_c4_allocate_array(i64 2, i64 8)
+	%5 = getelementptr ptr, ptr %"*.argv2", i64 0
+	store ptr %b, ptr %5
+	%6 = getelementptr ptr, ptr %"*.argv2", i64 1
+	store ptr %b, ptr %6
+	call tailcc void @_c4_set_thunk_args(ptr %"*.thunk1", ptr %"*.argv2", i32 2)
+	
+	; Az add/2 argv második paraméterének a második (*)/2 re állítása
+	%7 = getelementptr ptr, ptr %add.argv, i64 1
+	store ptr %"*.thunk1", ptr %7
+	
+	; Az add/2 hívása, garantált jobb-rekurzívan (musttail)
+	musttail call tailcc void @q1Ns3Nadd2EE(ptr %add.argv, ptr %K)
+	ret void
+}
+\end{lstlisting}
+
+Hatékonysági szempontból fontos, hogy a lehető legkevesebb tényleges thunk objektumot hozzuk létre.
+A fordító emiatt próbálja ezt elkerülni, mint például az utolsó helyen hívottaknál, illetve egy blokkban egymás után hívott szekvenciák esetén.
+Utóbbi esetben a belső használatú ,,{\tt \_c4\_seq}'' függvény nem becsomagolásával teszi ezt.

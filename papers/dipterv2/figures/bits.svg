@@ -1,0 +1,15 @@
+<svg xmlns='http://www.w3.org/2000/svg' style='font-size:initial;' class="pikchr" viewBox="0 0 853.148 135.654" data-pikchr-date="20260403102956">
+<text x="103.127" y="75.854" text-anchor="middle" font-weight="bold" fill="rgb(0,0,0)" dominant-baseline="central">64-bit double</text>
+<text x="467.372" y="75.854" text-anchor="middle" font-family="monospace" fill="rgb(0,0,0)" font-size="125%" dominant-baseline="central">DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD</text>
+<text x="90.4781" y="95.854" text-anchor="middle" font-weight="bold" fill="rgb(0,0,0)" dominant-baseline="central">NaN szabad bitek</text>
+<text x="467.372" y="95.854" text-anchor="middle" font-family="monospace" fill="rgb(0,0,0)" font-size="125%" dominant-baseline="central">N           NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN</text>
+<text x="114.82" y="115.854" text-anchor="middle" font-weight="bold" fill="rgb(0,0,0)" dominant-baseline="central">adat bitek</text>
+<text x="467.372" y="115.854" text-anchor="middle" font-family="monospace" fill="rgb(0,0,0)" font-size="125%" dominant-baseline="central">                AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA</text>
+<path d="M189.596,83.414L189.596,63.254L230.326,22.5247"  style="fill:none;stroke-width:2.16;stroke-linejoin:round;stroke:rgb(128,128,128);" />
+<text x="209.961" y="32.8094" text-anchor="middle" fill="rgb(0,0,0)" transform="rotate(-45 209.961,42.8894)" dominant-baseline="central">előjel</text>
+<path d="M288.236,83.414L288.236,63.254L334.057,17.4335"  style="fill:none;stroke-width:2.16;stroke-linejoin:round;stroke:rgb(128,128,128);" />
+<text x="311.146" y="30.2638" text-anchor="middle" fill="rgb(0,0,0)" transform="rotate(-45 311.146,40.3438)" dominant-baseline="central">kitevő</text>
+<path d="M324.236,103.414L324.236,63.254L385.33,2.16"  style="fill:none;stroke-width:2.16;stroke-linejoin:round;stroke:rgb(128,128,128);" />
+<text x="354.783" y="22.627" text-anchor="middle" fill="rgb(0,0,0)" transform="rotate(-45 354.783,32.707)" dominant-baseline="central">C4 típus</text>
+</svg>
+

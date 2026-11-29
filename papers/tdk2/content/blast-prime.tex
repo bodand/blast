@@ -1,3 +1,4 @@
+% vim: spell spl=hu
 \section{A blAST használata}
 
 \subsection{A blAST programok fordítása}
@@ -191,7 +192,7 @@ A különbség, hogy az \cfn eachOf/1 esetén a belső értékek közül, mindeg
 A nevesített kezelőket \ld az alábbi szakaszban.
 
 Az \cfn isnt/1 függvény negál egy másik szűrőt.
-Lehetséges ugyan erre a célra az \cfn (\~)/1 prefix operátort is használni.
+Lehetséges ugyan erre a célra az \cfn (\textasciitilde)/1 prefix operátort is használni.
 Utóbbi listák esetén hasznos lehet, hogy a \cfn (,)/2 operátor precedenciája ne zavarja a megfelelő kiértékelést, úgy mint a függvényeknél.
 
 Végül, a \cfn that/1 függvényt lehetséges lecserélni: alternatívája a \cfn which/1 függvény, ami egy listát vár, amelyiknek elemeiről mind elvárja, hogy igazak legyenek.
@@ -208,13 +209,35 @@ De mivel ezek mind csak primitív C4 függvények, így saját szűrőt az aláb
 Ez a kód azokat a függvényhívás kifejezéseket keresi meg, amelyek az előbb említett két függvény valamelyikét hívják.
 (Az \cfn is/1 függvény opcionális, csak a kifejezések olvashatóságának könnyítését szolgálja, szemantikailag semmit nem csinál.)
 
-\begin{lstlisting}
+\begin{lstlisting}[caption={Saját eDSL elem létrehozása}]
 let memcall \anyOf (named "malloc"), (named "calloc"), nil
 # ...
 such call expression
 that calls
   such function declaration that is memcall
 \end{lstlisting}
+
+\subsubsection*{Találatokat kezelő függvények}
+
+Az előzőekben nem lettek kifejtve az \cfn into/1 függvény paramétereként álló olyan szintaktikai elemek, amelyeken keresztül a megtalált \gls{AST} elemekeket lehetne kezelni.
+
+Három ilyen létezik: a \cfn ignored/0, a \cfn diagnostic/1 és a \cfn callback/1.
+Ezek viselkedése a nevűk szerinti: az első minden találatot szimplán eldob, semmilyen feldolgozás nélkül.
+Ennek hasznossága az alábbi szakaszban tárgyalt nevesített találatok esetén jelentős.
+
+A másik két lehetőség közül a \cfn diagnostic/1 adja speciálisabb, de egyszerűbb lehetőséget: amennyiben találat történik a megadott üzenettel kiírja azt a képernyőre.
+A paramétereként megadott értéket szövegként értelmezi, és azt használja ,,warning'' üzenetként.
+
+A teljes szabadságot a \cfn callback/1 függvény biztosítja.
+Ilyenkor a találatokat a paraméterében megadott blokknak adja át a C++ kód, tetszőleges lekezelésre.
+Ez a blokk lehet egy vagy két paraméteres: elsőben az \gls{AST} csúcspontot kapja meg a másodikban pedig egy olyan objektumot, amelyiken keresztül diagnosztikai üzeneteket lehetséges küldeni a {\tt clang::\bf DiagnosticsEngine} osztály egy blAST által kezelt objektumának felhasználásával.
+Ez a kezelő adja meg a lehetőséget megoldani, amit \aref{ch:exist}.~fejezetben már említettem, mint ASTMatcher alapú rendszerek közös problémája: egyes esetekben szükség van rá, hogy utólagos szűrést kell megvalósítani.
+Itt egyszerűen C4 kódban ez megadható.
+
+Érdemes röviden megjegyezni, hogy bár a blAST többi részéhez képest bonyolultabb módon, de a kezelő függvények listája is bővíthető.
+Mivel a \cfn callback/1 függvényen keresztül a személyre szabás lehetősége magától is adott, és csak nagyon speciális esetekben kell ezt a lépést végrehajtani.
+A C4 függvény megírása mellett, a {\tt blAST.c4a} könyvtárat kell felhasználni, mint {\it C++ statikus könyvtár}, és \aref{fig:handlers}.~ábrán ábrázolt osztályhierarchiába megvalósítani a saját osztályt.
+Ennek a C4 függvény interfészét az osztállyal magával egy külön C4 archívumba kell becsomagolni (a ,,{\tt c4ar}'' programmal) és használni (,,{\tt use <myblast.c4a>}'' és linkelni).
 
 \subsubsection*{Nevesített találatokat kezelő függvények}
 
@@ -225,14 +248,14 @@ Az alább látható \aref{lst:complex}.~listában a {``{\tt malloc}''} nevű dek
 Ezt nem könnyű, ha egyáltalán lehetséges, külön lekérdezésben replikálni.
 
 Az ilyen esetek megoldására lehet elnevezni belső találatokat.
-Ezek a ,{\tt declaration/0}' és ,{\tt expression/0}' függvények és két módon lehet nevet rendelni hozzájuk:
+Ezek a \cfn declaration/0 és \cfn expression/0 függvények és két módon lehet nevet rendelni hozzájuk:
 \begin{itemize}
 \item
-A {,{\tt (@\#)/2}'} operátorral, direkt a nevet megadva a találatot bevezető függvény után.
+A \cfn (@\#)/2 operátorral, direkt a nevet megadva a találatot bevezető függvény után.
 A már említett \aref{lst:complex}.~listában ez látható.
 
 \item
-A {,{\tt bound/2}'} függvénnyel, direkt a nevet a találatot bevezető függvény és módosítói előtt.
+A \cfn bound/2 függvénnyel, direkt a nevet a találatot bevezető függvény és módosítói előtt.
 A már említett \aref{lst:complex}.~listában láthatóval ekvivalens a következő lista:
 \begin{lstlisting}
 such bound "malloc" function declaration
@@ -241,13 +264,13 @@ that is named "malloc"
 \end{itemize}
 Ezen két szintaxis teljesen ekvivalens, az operátor a függvénnyel van implementálva.
 
-A blAST keresések \gls{DSL}-jének legfelső szintjén -- ahova a ,{\tt match/2}' függvényeket is kell írni -- meg lehet adni ,,{\tt handle}'' függvényeket.
+A blAST keresések \gls{DSL}-jének legfelső szintjén -- ahova a \cfn match/2 függvényeket is kell írni -- meg lehet adni \cfn handle/2 függvényeket.
 Ezeken keresztül lehet megadni, hogy az előzőek szerint elnevezett belső találatok esetén, milyen kódrészlet fusson le.
-A paraméterezésük a név után azonosa a ,{\tt match/2}' függvény első paraméterével.
+A paraméterezésük a név után azonosa a \cfn match/2 függvény első paraméterével.
 Erről \ld az előző szakaszt.
 
 Ha elnevezésre kerül egy belső találat, de nem kerül hozzá kezelő függvény, akkor találatkor egy figyelmeztető diagnosztika megjelenik, hogy nem talált kezelő függvényt az adott nevű találathoz a blAST kiértékelő motorja.
-Ennek a formátuma a normális diagnosztikai formátum, amivel a megadott ,,{\tt diagnostic/1}'' kezelők is kiírják a találatokat.
+Ennek a formátuma a normális diagnosztikai formátum, amivel a megadott \cfn diagnostic/1 kezelők is kiírják a találatokat.
 
 \begin{lstlisting}[caption={Összetett keresések blAST-ban},label={lst:complex}]
 blast used_ast

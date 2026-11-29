@@ -1,3 +1,70 @@
+@misc{advancedmicrodevicesincHighPerformanceToolchain2023,
+  title = {High {{Performance Toolchain}}: {{Compilers}}, {{Libraries}} \& {{Profilers Tuning Guide}} for {{AMD EPYCTM}} 9004 {{Processors}}},
+  author = {{Advanced Micro Devices, Inc}},
+  year = 2023,
+  publisher = {Advanced Micro Devices, Inc},
+  url = {https://www.amd.com/content/dam/amd/en/documents/epyc-technical-docs/tuning-guides/58020-epyc-9004-tg-high-perf-toolchain.pdf},
+  urldate = {2025-10-17},
+  langid = {english}
+}
+
+@article{ahujaLindaFriends1986,
+  title = {Linda and {{Friends}}},
+  author = {{Ahuja} and {Carriero} and {Gelernter}},
+  year = 1986,
+  month = aug,
+  journal = {Computer},
+  volume = {19},
+  number = {8},
+  pages = {26--34},
+  issn = {0018-9162},
+  doi = {10.1109/MC.1986.1663305},
+  url = {http://ieeexplore.ieee.org/document/1663305/},
+  urldate = {2024-10-09},
+  copyright = {https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html}
+}
+
+@article{ahujaNETHighSpeedInterconnect1983,
+  title = {S/{{NET}}: {{A High-Speed Interconnect}} for {{Multiple Computers}}},
+  shorttitle = {S/{{NET}}},
+  author = {Ahuja, S.},
+  year = 1983,
+  journal = {IEEE Journal on Selected Areas in Communications},
+  volume = {1},
+  number = {5},
+  pages = {751--756},
+  issn = {0733-8716},
+  doi = {10.1109/JSAC.1983.1145984},
+  url = {http://ieeexplore.ieee.org/document/1145984/},
+  urldate = {2024-10-09},
+  copyright = {https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html}
+}
+
+@misc{andrewwilkinsonPyLinda2007,
+  title = {{{PyLinda}}},
+  author = {{Andrew Wilkinson}},
+  year = 2007,
+  month = sep,
+  url = {https://github.com/apayne/pylinda},
+  urldate = {2024-11-01},
+  howpublished = {University of York}
+}
+
+@article{appelSSAFunctionalProgramming1998,
+  title = {{{SSA}} Is Functional Programming},
+  author = {Appel, Andrew W.},
+  year = 1998,
+  month = apr,
+  journal = {SIGPLAN Not.},
+  volume = {33},
+  number = {4},
+  pages = {17--20},
+  issn = {0362-1340},
+  doi = {10.1145/278283.278285},
+  url = {https://dl.acm.org/doi/10.1145/278283.278285},
+  urldate = {2025-10-15}
+}
+
 @misc{bjarnestroustrupCoreGuidelines2026,
   title = {C++ {{Core Guidelines}}},
   editor = {{Bjarne Stroustrup} and {Herb Sutter}},
@@ -21,6 +88,24 @@
   urldate = {2026-10-04},
   langid = {hungarian},
   file = {/home/bodand/Zotero/storage/9ARKRH3S/Egy-altalanos-programnyelv-szakterulet.html}
+}
+
+@inproceedings{bodorLindaNyelvMegvalositasa2024,
+  title = {Linda Nyelv Megval\'os\'it\'asa {{MPI}} Alapokon},
+  booktitle = {Tudom\'anyos {{Di\'akk\"ori Konferencia}}},
+  author = {Bodor, Andr{\'a}s},
+  year = 2024,
+  month = nov,
+  address = {BME Villamosm\'ern\"oki \'es Informatikai Kar}
+}
+
+@misc{boehmGarbageCollector2025,
+  title = {A Garbage Collector for {{C}} and {{C}}++},
+  author = {Boehm, Hans J. and Demers, Alan and Weiser, Mark D.},
+  year = 2025,
+  month = oct,
+  url = {https://www.hboehm.info/gc/},
+  urldate = {2025-10-13}
 }
 
 @incollection{boehmSoftwareDefectReduction2005,
@@ -57,6 +142,157 @@
   file = {/home/bodand/Zotero/storage/AM7YVJG7/5010193.html}
 }
 
+@article{boehmSpaceEfficientConservative2004,
+  title = {Space Efficient Conservative Garbage Collection},
+  author = {Boehm, Hans J.},
+  year = 2004,
+  month = apr,
+  journal = {SIGPLAN Not.},
+  volume = {39},
+  number = {4},
+  pages = {490--501},
+  issn = {0362-1340},
+  doi = {10.1145/989393.989442},
+  url = {https://dl.acm.org/doi/10.1145/989393.989442},
+  urldate = {2025-10-13},
+  abstract = {Both type-accurate and conservative garbage collectors have gained in importance since the original paper was written. Managing unnecessary retention by conservative collectors continues to be an important problem. There appear to be few reimplementations of the techniques we described, but significantly refined descendents of the original implementation are alive and well inside a large number of applications.There has been later work both on quantifying space retention by conservative collectors, and on theoretical bounds for such retention.We call a garbage collector conservative if it has only partial information about the location of pointers, and is thus forced to treat arbitrary bit patterns as though they might be pointers, in at least some cases. We show that some very inexpensive, but previously unused techniques can have dramatic impact on the effectiveness of conservative garbage collectors in reclaiming memory. Our most significant observation is that static data that appears to point to the heap should not result in misidentified references to the heap. The garbage collector has enough information to allocate around such references. We also observe that programming style has a significant impact on the amount of spuriously retained storage, typically even if the collector is not terribly conservative. Some fairly common C and C++ programming styles significantly decrease the effectiveness of any garbage collector. These observations suffice to explain some of the different assessments of conservative collection that have appeared in the literature.}
+}
+
+@techreport{boissinotRevisitingOutofSSATranslation2008,
+  type = {Report},
+  title = {Revisiting {{Out}}-of-{{SSA Translation}} for {{Correctness}}, {{Code Quality}}, and {{Efficiency}}},
+  author = {Boissinot, Benoit and Darte, Alain and Rastello, Fabrice and de Dinechin, Beno{\^i}t Dupont and Guillon, Christophe},
+  year = 2008,
+  pages = {14},
+  url = {https://inria.hal.science/inria-00349925},
+  urldate = {2025-10-16},
+  abstract = {Static single assignment (SSA) form is an intermediate program representation in which many code optimizations can be performed with fast and easy-to-implement algorithms. However, some of these optimizations create situations where the SSA variables arising from the same original variable now have overlapping live ranges. This complicates the translation out of SSA code into standard code. There are three issues to consider: correctness, code quality (elimination of copies), and algorithm efficiency (speed and memory footprint). Briggs et al. proposed patches to correct the initial approach of Cytron et al. A cleaner and more general approach was proposed by Sreedhar et al., along with techniques to reduce the number of generated copies. We propose a new approach based on coalescing and a precise view of interferences, in which correctness and optimizations are separated. Our approach is provably correct and simpler to implement, with no patches or particular cases as in previous solutions, while reducing the number of generated copies. Also, experiments with SPEC CINT2000 show that it is 2x faster and 10x less memory-consuming than the Method\textasciitilde III of Sreedhar et al., which makes it suitable for just-in-time compilation.},
+  langid = {english}
+}
+
+@article{briggsPracticalImprovementsConstruction1998,
+  title = {{Practical improvements to the construction and destruction of static single assignment form}},
+  author = {Briggs, Preston and Cooper, Keith D. and Harvey, Timothy J. and Simpson, L. Taylor},
+  year = 1998,
+  journal = {Software: Practice and Experience},
+  volume = {28},
+  number = {8},
+  pages = {859--881},
+  issn = {1097-024X},
+  doi = {10.1002/(SICI)1097-024X(19980710)28:8<859::AID-SPE188>3.0.CO;2-8},
+  url = {https://onlinelibrary.wiley.com/doi/abs/10.1002/%28SICI%291097-024X%2819980710%2928%3A8%3C859%3A%3AAID-SPE188%3E3.0.CO%3B2-8},
+  urldate = {2025-10-16},
+  abstract = {Static Single Assignment (SSA) form is a program representation that is becoming increasingly popular for compiler-based code optimization. In this paper, we address three problems that have arisen in our use of SSA form. Two are variations to the SSA construction algorithms presented by Cytron et al.1 The first variation is a version of SSA form that we call `semi-pruned' SSA. It offers an attractive trade-off between the cost of global data-flow analysis required to build `pruned' SSA and the large number of unused {$\phi$}-functions found in minimal SSA. The second variation speeds up the program renaming process by efficiently manipulating the stacks of names used during renaming. Our improvement reduces the number of pushes performed, in addition to more efficiently locating the stacks that should be popped. To convert code in SSA form back into an executable form, the compiler must use an algorithm that replaces {$\phi$}-functions with appropriately-placed copy instructions. The algorithm given by Cytron et al. for inserting copies produces incorrect results in some situations; particularly in cases like instruction scheduling, where the compiler may not be able to split `critical edges', and in the aftermath of optimizations that aggressively rewrite the name space, like some forms of global value numbering.2 We present a new algorithm for inserting copy instructions to replace {$\phi$}-functions. It fixes the problems that we have encountered with the original copy insertion algorithm. We present experimental results that demonstrate the effectiveness of the first two improvements not only during the construction of SSA form, but also in the time saved by subsequent optimization passes that use a smaller representation of the program. \copyright{} 1998 John Wiley \& Sons, Ltd.},
+  copyright = {Copyright \copyright{} 1998 John Wiley \& Sons, Ltd.},
+  langid = {french},
+  keywords = {code optimization,compilers,data-flow analysis,lost-copy problem,static single assignment form,swap problem}
+}
+
+@misc{brownOverlayFilesystemLinux2014,
+  title = {Overlay {{Filesystem}} --- {{The Linux Kernel}} Documentation},
+  author = {Brown, Neil},
+  year = 2014,
+  journal = {Overlay Filesystem --- The Linux Kernel  documentation},
+  url = {https://www.kernel.org/doc/html/latest/filesystems/overlayfs.html},
+  urldate = {2025-10-24},
+  langid = {english}
+}
+
+@inproceedings{camposferreiraguimaraesLazyEvaluationLazy2023,
+  title = {Lazy {{Evaluation}} for the {{Lazy}}: {{Automatically Transforming Call}}-by-{{Value}} into {{Call}}-by-{{Need}}},
+  shorttitle = {Lazy {{Evaluation}} for the {{Lazy}}},
+  booktitle = {Proceedings of the 32nd {{ACM SIGPLAN International Conference}} on {{Compiler Construction}}},
+  author = {Campos Ferreira Guimar{\~a}es, Breno and Quint{\~a}o Pereira, Fernando Magno},
+  year = 2023,
+  month = feb,
+  pages = {239--249},
+  publisher = {ACM},
+  address = {Montr\'eal QC Canada},
+  doi = {10.1145/3578360.3580270},
+  url = {https://dl.acm.org/doi/10.1145/3578360.3580270},
+  urldate = {2025-03-23},
+  abstract = {This paper introduces lazification, a code transformation technique that replaces strict with lazy evaluation of function parameters whenever such modification is deemed profitable. The transformation is designed for an imperative, low-level program representation. It involves a static analysis to identify function calls that are candidates for lazification, plus the generation of closures to be lazily activated. Code extraction uses an adaptation of the classic program slicing technique adjusted for the static single assignment representation. If lazification is guided by profiling information, then it can deliver speedups even on traditional benchmarks that are heavily optimized. We have implemented lazification on LLVM 14.0, and have applied it on the C/C++ programs from the LLVM test-suite and from SPEC CPU2017. We could observe statistically significant speedups over clang -O3 on some large programs, including a speedup of 11.1\% on Prolang's Bison without profiling support and a speedup of 4.6\% on SPEC CPU2017's perlbench (one of the largest programs in the SPEC collection) with profiling support.},
+  isbn = {979-8-4007-0088-0},
+  langid = {english}
+}
+
+@article{carrieroLindaContext1989,
+  title = {Linda in Context},
+  author = {Carriero, Nicholas and Gelernter, David},
+  year = 1989,
+  month = apr,
+  journal = {Communications of the ACM},
+  volume = {32},
+  number = {4},
+  pages = {444--458},
+  issn = {0001-0782, 1557-7317},
+  doi = {10.1145/63334.63337},
+  url = {https://dl.acm.org/doi/10.1145/63334.63337},
+  urldate = {2024-10-09},
+  abstract = {How can a system that differs sharply from all currently fashionable approaches score any kind of success? Here's how.},
+  langid = {english}
+}
+
+@article{carrieroNetsLindaKernel1986,
+  title = {The {{S}}/{{Net}}'s {{Linda}} Kernel},
+  author = {Carriero, Nicholas and Gelernter, David},
+  year = 1986,
+  month = may,
+  journal = {ACM Transactions on Computer Systems},
+  volume = {4},
+  number = {2},
+  pages = {110--129},
+  issn = {0734-2071, 1557-7333},
+  doi = {10.1145/214419.214420},
+  url = {https://dl.acm.org/doi/10.1145/214419.214420},
+  urldate = {2024-10-09},
+  abstract = {Linda is a parallel programming language that differs from other parallel languages in its simplicity and in its support for distributed data structures. The S/Net is a multicomputer, designed and built at AT\&T Bell Laboratories, that is based on a fast, word-parallel bus interconnect. We describe the Linda-supporting communication kernel we have implemented on the S/Net. The implementation suggests that Linda's unusual shared-memory-like communication primitives can be made to run well in the absence of physically shared memory; the simplicity of the language and of our implementation's logical structure suggest that similar Linda implementations might readily be constructed on related architectures. We outline the language, and programming methodologies based on distributed data structures; we then describe the implementation, and the performance both of the Linda primitives themselves and of a simple S/Net-Linda matrix-multiplication program designed to exercise them.},
+  langid = {english}
+}
+
+@article{churchSetPostulatesFoundation1932,
+  title = {A {{Set}} of {{Postulates}} for the {{Foundation}} of {{Logic}}},
+  author = {Church, Alonzo},
+  year = 1932,
+  journal = {Annals of Mathematics},
+  volume = {33},
+  number = {2},
+  eprint = {1968337},
+  eprinttype = {jstor},
+  pages = {346--366},
+  publisher = {[Annals of Mathematics, Trustees of Princeton University on Behalf of the Annals of Mathematics, Mathematics Department, Princeton University]},
+  issn = {0003-486X},
+  doi = {10.2307/1968337},
+  url = {https://www.jstor.org/stable/1968337},
+  urldate = {2025-10-25}
+}
+
+@book{clarkMicroprocessorItsApplication1978,
+  title = {The {{Microprocessor}} and {{Its Application}}: {{An Advanced Course}}},
+  shorttitle = {The {{Microprocessor}} and {{Its Application}}},
+  author = {Clark, William A.},
+  year = 1978,
+  month = dec,
+  publisher = {CUP Archive},
+  googlebooks = {rT05AAAAIAAJ},
+  isbn = {978-0-521-22241-9},
+  langid = {english},
+  keywords = {Computers / General,Computers / Hardware / Chips & Processors,Computers / Software Development & Engineering / General,Technology & Engineering / Electronics / General}
+}
+
+@misc{cloudnativecomputingfoundationContainerdContainerd2015,
+  title = {Containerd/Containerd},
+  author = {{Cloud Native Computing Foundation}},
+  year = 2015,
+  month = nov,
+  url = {https://github.com/containerd/containerd},
+  urldate = {2025-10-24},
+  abstract = {An open and reliable container runtime},
+  copyright = {Apache-2.0},
+  howpublished = {containerd},
+  keywords = {cncf,containerd,containers,cri,docker,hacktoberfest,kubernetes,oci}
+}
+
 @misc{cppchecksolutionsab.Cppcheck1Static,
   title = {Cppcheck \textbar{} \#1 {{Static Analysis Tool}}},
   author = {{Cppcheck Solutions AB.}},
@@ -67,12 +303,87 @@
   file = {/home/bodand/Zotero/storage/V9ERMQRI/www.cppcheck.com.html}
 }
 
+@article{cytronEfficientlyComputingStatic1991,
+  title = {Efficiently Computing Static Single Assignment Form and the Control Dependence Graph},
+  author = {Cytron, Ron and Ferrante, Jeanne and Rosen, Barry K. and Wegman, Mark N. and Zadeck, F. Kenneth},
+  year = 1991,
+  month = oct,
+  journal = {ACM Transactions on Programming Languages and Systems},
+  volume = {13},
+  number = {4},
+  pages = {451--490},
+  issn = {0164-0925, 1558-4593},
+  doi = {10.1145/115372.115320},
+  url = {https://dl.acm.org/doi/10.1145/115372.115320},
+  urldate = {2025-10-16},
+  langid = {english}
+}
+
 @misc{danielmarjamakiCppcheckToolStatic,
   title = {Cppcheck - {{A}} Tool for Static {{C}}/{{C}}++ Code Analysis},
   author = {{Daniel Marjam\"aki}},
   url = {https://cppcheck.sourceforge.io/},
   urldate = {2026-10-02},
   file = {/home/bodand/Zotero/storage/BJT6LSNH/cppcheck.sourceforge.io.html}
+}
+
+@misc{dijkstraSequentialiteitVanProcesbeschrijvingenundated,
+  title = {{Over de sequentialiteit van procesbeschrijvingen}},
+  author = {Dijkstra, Edsger W.},
+  year = {undated},
+  publisher = {Center for American History},
+  url = {https://www.cs.utexas.edu/~EWD/ewd00xx/EWD35.PDF},
+  urldate = {2024-10-19},
+  langid = {dutch},
+  lccn = {EWD-35}
+}
+
+@misc{dockerinc.SelectStorageDriver2015,
+  title = {Select a Storage Driver},
+  author = {{Docker Inc.}},
+  year = 2015,
+  journal = {Docker Documentation},
+  url = {https://docs.docker.com/engine/storage/drivers/select-storage-driver/},
+  urldate = {2025-10-24},
+  abstract = {Learn how to select the proper storage driver for your container.},
+  langid = {english}
+}
+
+@misc{eclisefoundationXtextLanguageEngineering2025,
+  title = {Xtext - {{Language Engineering Made Easy}}!},
+  author = {{Eclise Foundation}},
+  year = 2025,
+  month = oct,
+  url = {https://eclipse.dev/Xtext/index.html},
+  urldate = {2025-10-18}
+}
+
+@misc{Flake8YourTool,
+  title = {Flake8: {{Your Tool For Style Guide Enforcement}} --- Flake8 7.4.1 Documentation},
+  author = {Stapleton, Ian Cordasco},
+  year = 2016,
+  url = {https://flake8.pycqa.org/en/latest/},
+  urldate = {2026-10-28},
+  file = {/home/bodand/Zotero/storage/BRFI37HM/latest.html}
+}
+
+@misc{fowlerBlikiInternalDsl2006,
+  title = {Bliki: {{Internal Dsl Style}}},
+  shorttitle = {Bliki},
+  author = {Fowler, Martin},
+  year = 2006,
+  journal = {martinfowler.com},
+  url = {https://martinfowler.com/bliki/InternalDslStyle.html},
+  urldate = {2025-10-18},
+  abstract = {a bliki entry for Internal Dsl Style}
+}
+
+@misc{freesoftwarefoundationinc.BisonGNUProject1988,
+  title = {Bison - {{GNU Project}} - {{Free Software Foundation}}},
+  author = {{Free Software Foundation, Inc.}},
+  year = 1988,
+  url = {https://www.gnu.org/software/bison/},
+  urldate = {2025-10-18}
 }
 
 @misc{freesoftwarefoundationinc.GCCGNUCompiler2026,
@@ -84,6 +395,199 @@
   urldate = {2026-10-02},
   copyright = {GPL-3.0+},
   file = {/home/bodand/Zotero/storage/QPDHM9YK/gcc.gnu.org.html}
+}
+
+@misc{freesoftwarefoundationinc.SyntaxRulesGuile2025,
+  title = {Syntax {{Rules}} ({{Guile Reference Manual}})},
+  author = {{Free Software Foundation, Inc.}},
+  year = 2025,
+  month = oct,
+  url = {https://www.gnu.org/software/guile/manual/html_node/Syntax-Rules.html},
+  urldate = {2025-10-13}
+}
+
+@book{fullerFutureComputingPerformance2011,
+  title = {The {{Future}} of {{Computing Performance}}: {{Game Over}} or {{Next Level}}?},
+  shorttitle = {The {{Future}} of {{Computing Performance}}},
+  author = {Fuller, Samuel H. and Millett, Lynette I. and {Editors}},
+  year = 2011,
+  publisher = {National Academic Press},
+  doi = {10.17226/12980},
+  url = {https://nap.nationalacademies.org/read/12980/chapter/10},
+  urldate = {2024-10-12},
+  abstract = {Read chapter Appendix A: A History of Computer Performance: The end of dramatic exponential growth in single-processor performance marks the end of the do...},
+  isbn = {978-0-309-15951-7},
+  langid = {english},
+  keywords = {Computers and Information Technology}
+}
+
+@article{gelernterGenerativeCommunicationLinda1985,
+  title = {Generative Communication in {{Linda}}},
+  author = {Gelernter, David},
+  year = 1985,
+  month = jan,
+  journal = {ACM Transactions on Programming Languages and Systems},
+  volume = {7},
+  number = {1},
+  pages = {80--112},
+  issn = {0164-0925, 1558-4593},
+  doi = {10.1145/2363.2433},
+  url = {https://dl.acm.org/doi/10.1145/2363.2433},
+  urldate = {2024-10-09},
+  abstract = {Generative communication is the basis of a new distributed programming langauge that is intended for systems programming in distributed settings generally and on integrated network computers in particular. It differs from previous interprocess communication models in specifying that messages be added in tuple-structured form to the computation environment, where they exist as named, independent entities until some process chooses to receive them. Generative communication results in a number of distinguishing properties in the new language, Linda, that is built around it. Linda is fully distributed in space and distributed in time; it allows distributed sharing, continuation passing, and structured naming. We discuss these properties and their implications, then give a series of examples. Linda presents novel implementation problems that we discuss in Part II. We are particularly concerned with implementation of the dynamic global name space that the generative communication model requires.},
+  langid = {english}
+}
+
+@misc{googleFrequentlyAskedQuestions2024,
+  title = {Frequently {{Asked Questions}} ({{FAQ}}) - {{The Go Programming Language}}},
+  author = {{Google}},
+  year = 2024,
+  month = oct,
+  url = {https://go.dev/doc/faq#csp},
+  urldate = {2024-10-13},
+  langid = {english}
+}
+
+@misc{harwellOperatorPrecedenceParser2008,
+  title = {Operator Precedence Parser - {{ANTLR}} 3 - {{Confluence}}},
+  author = {Harwell, Sam},
+  year = 2008,
+  month = aug,
+  url = {https://theantlrguy.atlassian.net/wiki/spaces/ANTLR3/pages/2687077/Operator+precedence+parser},
+  urldate = {2025-05-17}
+}
+
+@misc{hazelPCREPerlCompatible2015,
+  title = {{{PCRE}} - {{Perl Compatible Regular Expressions}}},
+  author = {Hazel, Philip},
+  year = 2015,
+  month = jan,
+  url = {https://www.pcre.org/},
+  urldate = {2025-05-17}
+}
+
+@article{heyReconfigurableTransputerNetworks1997,
+  title = {Reconfigurable Transputer Networks: Practical Concurrent Computation},
+  shorttitle = {Reconfigurable Transputer Networks},
+  author = {Hey, A. J. G. and May, D. and Hoare, Cecil Arthur and Elliott, Roger James},
+  year = 1997,
+  month = jan,
+  journal = {Philosophical Transactions of the Royal Society of London. Series A, Mathematical and Physical Sciences},
+  volume = {326},
+  number = {1591},
+  pages = {395--410},
+  publisher = {Royal Society},
+  doi = {10.1098/rsta.1988.0095},
+  url = {https://royalsocietypublishing.org/doi/10.1098/rsta.1988.0095},
+  urldate = {2024-10-09},
+  abstract = {The architecture of a reconfigurable multitransputer machine capable of a gigaflop (109 floating point operations per second) performance will be described in some detail. Problems in efficiently coding such a distributed memory MIMD (multiple instruction multiple data) machine are also discussed. These problems will be illustrated with reference to some practical strategies for exploiting different types of parallelism present in many scientific and engineering problems. Some examples will be discussed in detail.}
+}
+
+@inproceedings{heySupercomputingTransputersPresent1990,
+  title = {Supercomputing with Transputers---Past, Present and Future},
+  booktitle = {Proceedings of the 4th International Conference on {{Supercomputing}}},
+  author = {Hey, Anthony J. G.},
+  year = 1990,
+  month = jun,
+  pages = {479--489},
+  publisher = {ACM},
+  address = {Amsterdam The Netherlands},
+  doi = {10.1145/77726.255192},
+  url = {https://dl.acm.org/doi/10.1145/77726.255192},
+  urldate = {2024-10-09},
+  abstract = {The paper traces the development of large multi-transputer systems for high-performance scientific and engineering computing. After defining what we mean by `supercomputing' in the context of this paper, the past and present state of transputer supercomputing environments is illustrated by a discussion of three specific projects. These are the Esprit `SuperNode' project or P1085, the Edinburgh Concurrent Supercomputer project and the Victor project at IBM Research in Yorktown Heights. The present parallel programming environments available for transputer systems are also briefly reviewed. The paper concludes with a look to the future. Inmos' announced plans for the next generation transputer, code-named H 1, are described along with a comparison with the new Intel iWarp chip. We can classify this Intel component as a `generic' transputer in that it integrates computing elements, memory elements and communication hardware on a single VLSI chip. Both these new components should make for a bright future for supercomputing with transputer-like building blocks.},
+  isbn = {978-0-89791-369-0},
+  langid = {english}
+}
+
+@misc{hippwyrick&companyinc.LEMONParserGenerator2025,
+  title = {The {{LEMON Parser Generator}}},
+  author = {{Hipp, Wyrick \& Company, Inc.}},
+  year = 2025,
+  month = oct,
+  url = {https://www.hwaci.com/sw/lemon/},
+  urldate = {2025-10-18}
+}
+
+@book{hoareCommunicatingSequentialProcesses2004,
+  title = {Communicating {{Sequential Processes}}},
+  author = {Hoare, C. A. R.},
+  year = 2004,
+  month = jun,
+  publisher = {Prentice Hall International},
+  url = {https://www.cs.ox.ac.uk/ucs/hoarebook.pdf},
+  urldate = {2024-10-13},
+  copyright = {C. A. R. Hoare},
+  langid = {english}
+}
+
+@article{IEEEStandardFloatingPoint2019,
+  title = {{{IEEE Standard}} for {{Floating-Point Arithmetic}}},
+  year = 2019,
+  month = jul,
+  journal = {IEEE Std 754-2019 (Revision of IEEE 754-2008)},
+  pages = {1--84},
+  doi = {10.1109/IEEESTD.2019.8766229},
+  url = {https://ieeexplore.ieee.org/document/8766229},
+  urldate = {2025-10-17},
+  abstract = {This standard specifies interchange and arithmetic formats and methods for binary and decimal floating-point arithmetic in computer programming environments. This standard specifies exception conditions and their default handling. An implementation of a floating-point system conforming to this standard may be realized entirely in software, entirely in hardware, or in any combination of software and hardware. For operations specified in the normative part of this standard, numerical results and exceptions are uniquely determined by the values of the input data, sequence of operations, and destination formats, all under user control.},
+  keywords = {arithmetic,binary,computer,decimal,exponent,floating-point,Floating-point arithmetic,format,IEEE 754,IEEE Standards,interchange,NaN,number,rounding,significand,subnormal.}
+}
+
+@misc{intelcorporation5LevelPaging5Level2017,
+  title = {5-{{Level Paging}} and 5-{{Level EPT White Paper}}},
+  author = {{Intel Corporation}},
+  year = 2017,
+  publisher = {Intel Corporation},
+  url = {https://www.intel.com/content/www/us/en/content-details/671442/5-level-paging-and-5-level-ept-white-paper.html},
+  urldate = {2025-10-17},
+  abstract = {This document describes planned extensions to the Intel\textregistered{} 64 architecture to expand the size of addresses that can be translated through a processor's memory-translation hardware. NOTE: Intel\textregistered{} Memory Protection Extensions (Intel\textregistered{} MPX) have been deprecated and are not available on all future processors.},
+  langid = {english}
+}
+
+@phdthesis{kempTheoreticalFoundationsPractical2007,
+  title = {Theoretical Foundations for Practical `{{Totally Functional Programming}}' - {{UQ eSpace}}},
+  author = {Kemp, Colin},
+  year = 2007,
+  month = nov,
+  url = {https://espace.library.uq.edu.au/view/UQ:171001},
+  urldate = {2025-10-15},
+  school = {The University of Queensland}
+}
+
+@misc{kerriskCgroups7LinuxManual2016,
+  title = {Cgroups(7) - {{Linux}} Manual Page},
+  author = {Kerrisk, Michael},
+  year = 2016,
+  url = {https://www.man7.org/linux/man-pages/man7/cgroups.7.html},
+  urldate = {2025-11-07},
+  file = {/home/bodand/Zotero/storage/783DCS5J/cgroups.7.html}
+}
+
+@misc{kerriskNamespaces7LinuxManual2013,
+  type = {Manual Page},
+  title = {Namespaces(7) - {{Linux}} Manual Page},
+  author = {Kerrisk, Michael},
+  year = 2013,
+  url = {https://www.man7.org/linux/man-pages/man7/namespaces.7.html},
+  urldate = {2025-10-24}
+}
+
+@article{lehmanHittingDistributedComputing2001,
+  title = {Hitting the Distributed Computing Sweet Spot with {{TSpaces}}},
+  author = {Lehman, Tobin J. and Cozzi, Alex and Xiong, Yuhong and Gottschalk, Jonathan and Vasudevan, Venu and Landis, Sean and Davis, Pace and Khavar, Bruce and Bowman, Paul},
+  year = 2001,
+  month = mar,
+  journal = {Computer Networks},
+  volume = {35},
+  number = {4},
+  pages = {457--472},
+  issn = {13891286},
+  doi = {10.1016/S1389-1286(00)00178-X},
+  url = {https://linkinghub.elsevier.com/retrieve/pii/S138912860000178X},
+  urldate = {2024-10-09},
+  copyright = {https://www.elsevier.com/tdm/userlicense/1.0/},
+  langid = {english}
 }
 
 @misc{llvmprojectASTMatcherReference,
@@ -110,9 +614,19 @@
   file = {/home/bodand/Zotero/storage/DBVNQ7JZ/Contributing.html}
 }
 
+@misc{llvmprojectGettingInvolvedExtra2025,
+  title = {Getting {{Involved}} --- {{Extra Clang Tools}} 21.0.0git Documentation},
+  author = {{LLVM Project}},
+  year = 2025,
+  month = may,
+  url = {https://clang.llvm.org/extra/clang-tidy/Contributing.html#writing-a-clang-tidy-check},
+  urldate = {2025-05-15}
+}
+
 @misc{llvmprojectLLVMCompilerInfrastructure,
   title = {The {{LLVM Compiler Infrastructure Project}}},
   author = {{LLVM Project}},
+  year = 2001,
   url = {https://llvm.org/},
   urldate = {2026-10-02},
   copyright = {Apache-2.0},
@@ -127,6 +641,42 @@
   file = {/home/bodand/Zotero/storage/LN68KREL/QueryBasedCustomChecks.html}
 }
 
+@misc{llvmprojectQueryBasedCustom2025,
+  title = {Query {{Based Custom Clang-Tidy Checks}} --- {{Extra Clang Tools}} 22.0.0git Documentation},
+  author = {{LLVM Project}},
+  year = 2025,
+  month = oct,
+  journal = {Query Based Custom Clang-Tidy Checks},
+  url = {https://clang.llvm.org/extra/clang-tidy/QueryBasedCustomChecks.html},
+  urldate = {2025-10-18}
+}
+
+@article{mccarthyRecursiveFunctionsSymbolic1960,
+  title = {Recursive Functions of Symbolic Expressions and Their Computation by Machine, {{Part I}}},
+  author = {McCarthy, John},
+  year = 1960,
+  month = apr,
+  journal = {Commun. ACM},
+  volume = {3},
+  number = {4},
+  pages = {184--195},
+  issn = {0001-0782},
+  doi = {10.1145/367177.367199},
+  url = {https://dl.acm.org/doi/10.1145/367177.367199},
+  urldate = {2025-05-16}
+}
+
+@misc{messagepassinginterfaceforumMPIMessagePassingInterface2023,
+  title = {{{MPI}}: {{A Message-Passing Interface Standard}}},
+  author = {{Message Passing Interface Forum}},
+  year = 2023,
+  month = nov,
+  url = {https://www.mpi-forum.org/docs/mpi-4.1/mpi41-report.pdf},
+  urldate = {2024-10-19},
+  copyright = {University of Tennessee},
+  langid = {english}
+}
+
 @misc{microsoftDotnetRoslyn2026,
   title = {Dotnet/Roslyn},
   author = {{Microsoft}},
@@ -137,6 +687,17 @@
   abstract = {The Roslyn .NET compiler provides C\# and Visual Basic languages with rich code analysis APIs.},
   copyright = {MIT},
   howpublished = {.NET Platform}
+}
+
+@misc{morrisonWikiCoordinationLanguage2004,
+  type = {Wiki},
+  title = {Wiki: {{CoordinationLanguage}}},
+  author = {Morrison, Paul},
+  year = 2004,
+  month = jul,
+  url = {https://web.archive.org/web/20230928043255/http://www.jpaulmorrison.com/cgi-bin/wiki.pl?CoordinationLanguage},
+  urldate = {2024-10-19},
+  langid = {english}
 }
 
 @misc{nagyRizsottoBear2026,
@@ -150,6 +711,62 @@
   copyright = {GPL-3.0}
 }
 
+@misc{navalAeriBoreas2024,
+  title = {Aeri/{{Boreas}}},
+  author = {{NAVAL} and {Rub\'en Rodr\'iguez}},
+  year = 2024,
+  month = oct,
+  url = {https://github.com/aeri/Boreas},
+  urldate = {2024-11-27},
+  abstract = {A cute Linda PoC in C++},
+  copyright = {GPL-3.0},
+  keywords = {coordination,distributed-computing,distributed-processing,linda,parallel-computing,parallel-programming,tuples}
+}
+
+@misc{openmpidocumentation182162MPI_GatherOpen2024,
+  title = {18.2.162. {{MPI}}\_{{Gather}} --- {{Open MPI}} 5.0.2 Documentation},
+  shorttitle = {{{MPI}}\_{{Gather}}},
+  author = {{OpenMPI Documentation}},
+  year = 2024,
+  month = oct,
+  url = {https://docs.open-mpi.org/en/v5.0.2/man-openmpi/man3/MPI_Gather.3.html},
+  urldate = {2024-10-19}
+}
+
+@misc{openmpidocumentation182311MPI_ScatterOpen2024,
+  title = {18.2.311. {{MPI}}\_{{Scatter}} --- {{Open MPI}} 5.0.2 Documentation},
+  shorttitle = {{{MPI}}\_{{Scatter}}},
+  author = {{OpenMPI Documentation}},
+  year = 2024,
+  month = oct,
+  url = {https://docs.open-mpi.org/en/v5.0.2/man-openmpi/man3/MPI_Scatter.3.html},
+  urldate = {2024-10-19}
+}
+
+@article{pattersonCaseReducedInstruction1980,
+  title = {The Case for the Reduced Instruction Set Computer},
+  author = {Patterson, David A. and Ditzel, David R.},
+  year = 1980,
+  month = oct,
+  journal = {ACM SIGARCH Computer Architecture News},
+  volume = {8},
+  number = {6},
+  pages = {25--33},
+  issn = {0163-5964},
+  doi = {10.1145/641914.641917},
+  url = {https://dl.acm.org/doi/10.1145/641914.641917},
+  urldate = {2024-10-12},
+  langid = {english}
+}
+
+@misc{PVMParallelVirtual2024,
+  title = {{{PVM}}: {{Parallel Virtual Machine}}},
+  year = 2024,
+  month = oct,
+  url = {https://www.csm.ornl.gov/pvm/},
+  urldate = {2024-10-12}
+}
+
 @misc{pvs-studiollcPVSStudioSolutionEnhance,
   title = {{{PVS}}-{{Studio}} Is a Solution to Enhance Code Quality, Security ({{SAST}}), and Safety},
   author = {{PVS-Studio LLC}},
@@ -161,6 +778,29 @@
   file = {/home/bodand/Zotero/storage/JUQGMU7N/en.html}
 }
 
+@misc{RailsRails2026,
+  title = {Rails/Rails},
+  author = {Heinemeier, David Hansson},
+  year = 2004,
+  month = nov,
+  url = {https://github.com/rails/rails},
+  urldate = {2026-10-28},
+  abstract = {Ruby on Rails},
+  copyright = {MIT},
+  howpublished = {Ruby on Rails}
+}
+
+@book{richardsBasicCombinedProgramming1984,
+  title = {Basic {{Combined Programming Language}}, the Language and Its Compiler},
+  author = {Richards, M. and {Whitby-Strevens}, C.},
+  year = 1984,
+  edition = {Reprint},
+  publisher = {Univ. Pr},
+  address = {Cambridge},
+  isbn = {978-0-521-21965-5 978-0-521-28681-7},
+  langid = {english}
+}
+
 @misc{rubocopprojectDevelopmentRuboCopDocs2025,
   title = {Development :: {{RuboCop Docs}}},
   author = {{RuboCop Project}},
@@ -168,6 +808,89 @@
   month = may,
   url = {https://docs.rubocop.org/rubocop/development.html},
   urldate = {2025-05-15}
+}
+
+@misc{RuboCopRubyLinter,
+  title = {{{RuboCop}}: {{The Ruby}} Linter and Formatter That Serves and Protects},
+  shorttitle = {{{RuboCop}}},
+  author = {Batsov, Bozhidar},
+  year = 2012,
+  url = {https://rubocop.org/},
+  urldate = {2026-10-28},
+  abstract = {RuboCop is a Ruby linter and code formatter based on the community Ruby Style Guide.},
+  langid = {english},
+  file = {/home/bodand/Zotero/storage/Q2LDUMAX/rubocop.org.html}
+}
+
+@misc{sekiDRubyBook2024,
+  title = {The {{dRuby Book}}},
+  author = {Seki, Masatoshi},
+  year = 2024,
+  month = oct,
+  url = {https://www.druby.org/sidruby/the-druby-book.html},
+  urldate = {2024-10-09}
+}
+
+@misc{sergeyModularHigherorderCardinality2014,
+  title = {Modular, Higher-Order Cardinality Analysis in Theory and Practice \textbar{} {{Proceedings}} of the 41st {{ACM SIGPLAN-SIGACT Symposium}} on {{Principles}} of {{Programming Languages}}},
+  shorttitle = {Modular, Higher-Order Cardinality Analysis in Theory and Practice},
+  author = {Sergey, Ilya and Jones, Simon Peyton and Vytiniotis, Dimitrios},
+  year = 2014,
+  month = jan,
+  url = {https://dl.acm.org/doi/10.1145/2535838.2535861},
+  urldate = {2025-05-18}
+}
+
+@article{sergeyTheoryPracticeDemand2017,
+  title = {Theory and {{Practice}} of {{Demand Analysis}} in {{Haskell}}},
+  author = {Sergey, Ilya and Jones, Simon Peyton and Vytiniotis, Dimitrios},
+  year = 2017,
+  month = mar,
+  journal = {DRAFT},
+  url = {https://www.microsoft.com/en-us/research/wp-content/uploads/2017/03/demand-jfp-draft.pdf},
+  urldate = {2025-05-18},
+  abstract = {This paper presents the fruits of a decade-long experience with strictness analysis, in the context of the Glasgow Haskell Compiler, an optimising compiler for Haskell.},
+  langid = {english}
+}
+
+@incollection{Sestoft2002,
+  title = {Demonstrating Lambda Calculus Reduction},
+  booktitle = {The Essence of Computation: {{Complexity}}, Analysis, Transformation},
+  author = {Sestoft, Peter},
+  editor = {Mogensen, Torben {\AE}. and Schmidt, David A. and Sudborough, I. Hal},
+  year = 2002,
+  pages = {420--435},
+  publisher = {Springer Berlin Heidelberg},
+  address = {Berlin, Heidelberg},
+  doi = {10.1007/3-540-36377-7_19},
+  url = {10.1007/3-540-36377-7_19},
+  abstract = {We describe lambda calculus reduction strategies, such as call-by-value, call-by-name, normal order, and applicative order, using big-step operational semantics. We show how to simply and efficiently trace such reductions, and use this in a web-based lambda calculus reducer available at \textexclamdown http://www.dina.kvl.dk/\textasciitilde sestoft/lamreduce/\textquestiondown.},
+  isbn = {978-3-540-36377-4},
+  file = {/home/bodand/Zotero/storage/XJEN4UZ2/Sestoft - Demonstrating Lambda Calculus Reduction.pdf}
+}
+
+@book{sgs-thomsonmicroelectronicslimitedOccam21Reference1995,
+  title = {Occam 2.1 Reference Manual},
+  author = {{SGS-THOMSON Microelectronics Limited}},
+  year = 1995,
+  month = may,
+  publisher = {SGS-THOMSON Microelectronics Limited},
+  url = {https://www.wotug.org/occam/documentation/oc21refman.pdf},
+  urldate = {2024-10-13},
+  copyright = {SGS-THOMSON Microelectronics Limited},
+  langid = {english}
+}
+
+@article{smithIntelDitchPentium2004,
+  title = {Intel to 'ditch' {{Pentium}} 4 Core after {{Prescott}}},
+  author = {Smith, Tony},
+  year = 2004,
+  month = may,
+  journal = {The Register},
+  url = {https://www.theregister.com/2004/05/07/intel_cancels_tejas/},
+  urldate = {2024-10-13},
+  abstract = {Roadmaps in shreds},
+  langid = {english}
 }
 
 @misc{sonarsourcesarlAICodeReview,
@@ -180,9 +903,21 @@
   file = {/home/bodand/Zotero/storage/LVIVB9C7/www.sonarsource.com.html}
 }
 
+@misc{stackexchangeincTechnology2024Stack2024,
+  title = {Technology \textbar{} 2024 {{Stack Overflow Developer Survey}}},
+  author = {{Stack Exchange Inc}},
+  year = 2024,
+  month = may,
+  journal = {2024 Stack Overflow Developer Survey},
+  url = {https://survey.stackoverflow.co/2024/technology#admired-and-desired},
+  urldate = {2024-10-20},
+  copyright = {Stack Exchange Inc},
+  langid = {english}
+}
+
 @techreport{stroustrupDesignAlternativesTypeandResource2022,
   type = {Proposal},
-  title = {Design {{Alternatives}} for {{Type-and-Resource Safe C}}++},
+  title = {Design {{Alternatives}} for {{Type}}-and-{{Resource Safe C}}++},
   author = {Stroustrup, Bjarne and Reis, Gabriel Dos},
   year = 2022,
   month = oct,
@@ -194,6 +929,24 @@
   abstract = {We discuss a set of alternatives for achieving type-and-resource safe programming in the context of C++. After discussing alternatives, we propose a set of minor additions to ISO C++ to ease static analysis to provide guarantees for code obeying a variety of coding rules.},
   langid = {english},
   file = {/home/bodand/Zotero/storage/AJXR3MZQ/Stroustrup and Reis - Design Alternatives for Type-and-Resource Safe C++.pdf}
+}
+
+@misc{sunmicrosystemsJavaSpacesSpecificationJiniorg2011,
+  title = {{{JavaSpaces Specification}} - {{Jini}}.Org},
+  author = {{Sun Microsystems}},
+  year = 2011,
+  month = aug,
+  url = {https://web.archive.org/web/20110807003536/http://www.jini.org/wiki/JavaSpaces_Specification#Linda_Systems},
+  urldate = {2024-10-09}
+}
+
+@misc{tclprojectTclDeveloperSite2025,
+  title = {Tcl {{Developer Site}}},
+  author = {{Tcl Project}},
+  year = 2025,
+  month = may,
+  url = {https://www.tcl-lang.org/},
+  urldate = {2025-05-16}
 }
 
 @misc{themisraconsortiumlimitedMISRA,
@@ -215,4 +968,61 @@
   urldate = {2026-10-02},
   copyright = {Copyright \copyright{} 2001-2024 The IEEE and The Open Group},
   file = {/home/bodand/Zotero/storage/KJGYUBJE/printf.html}
+}
+
+@techreport{thomasarkadiusslugaModernImplementationLINDA2007,
+  type = {B.{{Sc}}. Szakdolgozat},
+  title = {Modern {{C}}++ Implementation of the {{LINDA}} Coordination Language for Distributed Applications},
+  shorttitle = {{{CPP LINDA}}},
+  author = {{Thomas Arkadius Sluga}},
+  year = 2007,
+  institution = {Fachhochschule Hannover},
+  urldate = {2024-11-27},
+  langid = {english}
+}
+
+@misc{top500.orgTOP500Poster2024,
+  title = {{{TOP500 Poster}}},
+  author = {{TOP500.org}},
+  year = 2024,
+  month = may,
+  publisher = {TOP500.org},
+  url = {https://www.top500.org/lists/top500/2024/06/download/TOP500_202406_Poster.pdf},
+  urldate = {2024-10-25},
+  copyright = {TOP500.org},
+  langid = {english}
+}
+
+@misc{torvaldsKernelGitTorvalds2005,
+  title = {Kernel/Git/Torvalds/Linux.Git - {{Linux}} Kernel Source Tree},
+  author = {Torvalds, Linus},
+  year = 2005,
+  url = {https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git},
+  urldate = {2025-10-24},
+  langid = {english}
+}
+
+@article{turingComputabilityLdefinability1937,
+  title = {Computability and {$\lambda$}-Definability},
+  author = {Turing, Alan M.},
+  year = 1937,
+  month = dec,
+  journal = {The Journal of Symbolic Logic},
+  volume = {2},
+  number = {4},
+  pages = {153--163},
+  issn = {0022-4812, 1943-5886},
+  doi = {10.2307/2268280},
+  url = {https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/computability-and-definability/FE8B4FC84276D7BACB8433BD578C6BFD},
+  urldate = {2025-10-25},
+  abstract = {Several definitions have been given to express an exact meaning corresponding to the intuitive idea of `effective calculability' as applied for instance to functions of positive integers. The purpose of the present paper is to show that the computable functions introduced by the author are identical with the {$\lambda$}-definable functions of Church and the general recursive functions due to Herbrand and G\"odel and developed by Kleene. It is shown that every {$\lambda$}-definable function is computable and that every computable function is general recursive. There is a modified form of {$\lambda$}-definability, known as {$\lambda$}-K-definability, and it turns out to be natural to put the proof that every {$\lambda$}-definable function is computable in the form of a proof that every {$\lambda$}-K-definable function is computable; that every {$\lambda$}-definable function is {$\lambda$}-K-definable is trivial. If these results are taken in conjunction with an already available proof that every general recursive function is {$\lambda$}-definable we shall have the required equivalence of computability with {$\lambda$}-definability and incidentally a new proof of the equivalence of {$\lambda$}-definability and {$\lambda$}-K-definability.A definition of what is meant by a computable function cannot be given satisfactorily in a short space. I therefore refer the reader to Computable pp. 230--235 and p. 254. The proof that computability implies recursiveness requires no more knowledge of computable functions than the ideas underlying the definition: the technical details are recalled in \S 5.},
+  langid = {english}
+}
+
+@phdthesis{wadsworthSemanticsPragmaticsLambdaCalculus1971,
+  title = {Semantics and {{Pragmatics}} of the {{Lambda-Calculus}}},
+  author = {Wadsworth, Christopher Peter},
+  year = 1971,
+  abstract = {PhD. Thesis, photocopied.},
+  school = {University of Oxford}
 }
