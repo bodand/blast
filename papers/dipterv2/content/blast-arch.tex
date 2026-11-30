@@ -85,8 +85,8 @@ Ezzel látszik, hogy igazából a \cfn that/1 függvény is teljesen opcionális
 Eszerint a konkrét kód a rekurzióból visszafele így értékelődik ki:
 a \cfn memcall/0 függvény, mivel maga is csak függvényeket ad vissza, és nem rendelkezik semmi speciális logikával, így csak a belső függvényeivel ekvivalens viselkedésű.
 A \cfn named/1 esetekből ,,{\tt hasName("malloc")}'' és ,,{\tt hasName("calloc")}'' áll elő.
-Ezekbe az \cfn anyOf/1 lépett be, így amikor a paraméterként kapott listának két eleme ezeket előállította, becsomagolja a saját logikája szerint az ,,{\tt anyOf(hasName("malloc"), hasName("calloc"))}'' kifejezésbe.
-Ezt már maga a belső \cfn such/2 hívta, így a kapott érték továbbadódik az első paraméterének: ez készíti el a {\tt function declaration} hívásokból a ,,{\tt functionDecl(...)}'' kifejezést, amelyiknek a belsejében az előző kifejezés áll.
+Ide az \cfn anyOf/1 lépett be, így amikor a paraméterként kapott listának két eleme ezeket előállította, becsomagolja a saját logikája szerint a visszaadott ,,\tt anyOf(hasName("malloc"), hasName("calloc"))\rm'' kifejezésbe.
+Ezt már maga a belső \cfn such/2 hívta, így a kapott érték továbbadódik az első paraméterének: ez a lépés készíti el a \tt function declaration\rm\ hívásokból a ,,{\tt functionDecl(...)}'' kifejezést, amelyiknek a belsejében az előző kifejezés áll.
 A megelőző lépés a \cfn calls/1 függvénybe kerül, amelyik a belső \cfn such/2 kimenetét felhasználva, becsomagolja azt egy ,,{\tt callee(...)}'' kifejezésbe.
 Végül a külső \cfn such/2 végrehajtja ugyanazt, amit a belső: első paraméterének átadja a második sztring alakját.
 Egy extra lépésként a legkülső kifejezés egy szintetikus nevet is kap, ami alapján hozzá lesz rendelve a \cfn match/3 első paraméterében kapott kezelő függvény.
@@ -164,13 +164,13 @@ Ez egy egyszerű osztály-hierarchián keresztül kerül megvalósításra: a {\
 Bár igazából ez elég minden további megvalósításra, hatékonysági és keresés-fejlesztői kényelem szempontjából a {\tt diagnostic\_handler} osztály biztosít erre specifikusan egy diagnosztikai üzenet kiírását megvalósító kezelőt.
 Az \cfn ignored/0 kezelőt az {\tt ignore\_handler} valósítja meg, semmilyen művelettel.
 
-Egy összefoglaló, egyszerűsített mezőket tartalmazó osztálydiagram látható \aref{fig:handlers}.~ábrán.
+Egy összefoglaló, egyszerűsített mezőket tartalmazó osztálydiagram található \aref{fig:handlers}.~ábrán.
 Az egyes megjegyzések egy nagyon leegyszerűsített pszeudokódot mutatnak a fontosabb függvényekhez, amik segítenek a viselkedés értelmezésében.
 
-Ezeket az elemeket használják az előzőekben már említett és bemutatott \cfn callback/1 és \cfn diagnostic/1 C4 függvények.
+Ezeket az elemeket használják az előzőekben már említett \cfn callback/1 és \cfn diagnostic/1 C4 függvények.
 Meghívásukkor létrehozzák a megfelelő objektumot, majd a C4 \gls{GC} számára elérhetővé teszik a megfelelő címet.
 Ezek az osztályok saját fejlesztésűek, így az előbbiekben említett {\tt clang::\bf ASTUnit}-tal ellentétben, itt direkt módon lehetséges egy placement new kifejezéssel a \gls{GC} memória címterébe létrehozni az objektumokat.
-Ennek előnye, hogy kevesebb az indirekció miatti mutató kergetés (pointer chasing).
+Ennek előnye, hogy kevesebb az indirekció miatti mutató kergetés ({\sl pointer chasing}).
 
 \begin{figure}[htb]
 \centering
@@ -203,7 +203,7 @@ Ez látszik \aref{fig:threads}.~ábrán: minden szál a következő forrásfájl
 
 \begin{figure}
 \centering
-\includegraphics[width=.55\linewidth]{figures/threads.pdf}
+\includegraphics[width=.4\linewidth]{figures/threads.pdf}
 \caption{A blAST szálak összedolgozása}
 \label{fig:threads}
 \end{figure}

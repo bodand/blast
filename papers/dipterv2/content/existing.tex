@@ -151,7 +151,7 @@ Megjegyzést ér még, hogy mivel a kódot egy YAML fájlban kell írni egy sztr
 Ez a tényleges viselkedést nem befolyásolja, de az ellenőrzés fejlesztői élményt jelentősen azonban igen.
 
 Egy extra probléma még előkerül, ami ennek a megoldásnak okoz problémát és kevésbé feltűnő a saját {\tt clang-tidy} esetén.
-Mivel ez gyakorlatilag csak a {\tt clang-query} interfésznek egy automatizált verziója (\ld a `match' parancsot, mint a {\tt clang-query} parancssorában), így csak a sztringet fordítja egy dinamikus ASTMatcher kifejezésbe.
+Mivel ez gyakorlatilag csak a már említett {\tt clang-query} program interfésznek egy automatizált verziója (\ld a `match' parancsot, mint a {\tt clang-query} parancssorában), így csak a sztringet fordítja egy dinamikus ASTMatcher kifejezésbe.
 Ez azonban csak akkor működik, amikor a használt {\tt clang-tidy} támogatja az adott kifejezés minden elemét.
 Ha az operációs rendszer telepített {\tt clang-tools-extra} csomagját használják a fejlesztők vagy \gls{CI} szerver, akkor ez egy amúgy független rendszer vagy fordító frissítés során elromolhat, amit csak akkor vesznek észre, amikor a {\tt clang-tidy} már nem képes lefuttatni az eddig működő YAML konfigurációt.
 Saját fordított eszköz esetén ez már akkor kiderül, amikor az új LLVM/Clang verzióval fordítanánk, így kijavítható, mielőtt a lényegi fejlesztés során ez problémát okozna.

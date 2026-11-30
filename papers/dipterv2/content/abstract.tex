@@ -13,24 +13,28 @@
 
 A modern szoftverfejlesztés sok erőforrást fektet a fejlesztés során előállított hibák mihamarabbi megtalálására.
 Ebben, a klasszikus emberi ellenőrzések mellett, különböző automatizált eszközök segítik a fejlesztők munkáját.
-Egyike ilyen eszköznek maguk a fordítóprogramok, amelyek a fordítás során egyre több hibára képesek figyelmeztetésekkel rámutatni a fejlesztő számára.
+Egyike ilyen eszköznek maguk a fordítóprogram, amelyik a fordítás során egyre több hibára képes figyelmeztetésekkel rámutatni a fejlesztő számára.
 
 Azonban sok hibát nem csak a fordítás során érdemes megkeresni.
-A fejlesztés során a fordítási folyamattól független, pusztán erre specializált ún.~statikus analízis eszközöket használnak – ilyenből létezik megvalósítás sok nyelvhez és környezethez, akár ingyenes és nyílt, akár piaci, licencelt formában.
-Ezek célja, hogy determinisztikus módon megkeressenek a kódban olyan mintákat, amelyeket helytelennek, veszélyesnek gondolnak, hogy azokat javítani lehessen még mielőtt ténylegesen hibás viselkedést okoznak.
+A fejlesztés során a fordítási folyamattól független, pusztán erre specializált \un~statikus analízis eszközöket használnak.
+Ilyenből létezik megvalósítás sok nyelvhez és környezethez, akár ingyenes és nyílt, akár piaci, licencelt formában.
+Ezek célja, hogy determinisztikus módon megkeressenek a kódban olyan mintákat, amelyeket helytelennek, veszélyesnek gondolnak, hogy azokat javítani lehessen még mielőtt ténylegesen hibás viselkedést okoznának.
 Bár ezek előnye, hogy célirányosan csak hibakeresésre tudnak koncentrálni, sok esetben általános eszközökről van szó, amelyek kiegészítése saját elvárásainkra nehézkes és kényelmetlen.
-Így az általánosan ismert hibákat jól megtalálják, de egyes projektek saját, projekt elvárásait nem tudják könnyedén kielégíteni.
+Így az általánosan ismert hibákat jól megtalálják, de egyes projektek saját, projektspecifikus elvárásait nem tudják könnyedén kielégíteni.
 
-Az ilyen jellegű lekérdezéseket egy szakterület specifikus nyelv formájában lehet könnyen megvalósítani.
+Az ilyen jellegű lekérdezéseket egy szakterület-specifikus nyelv (\gls{DSL}) formájában lehet könnyen megvalósítani.
 Ezek olyan egy konkrét feladat megoldására specializált nyelvek, amelyek csak a szükséges elemeket tartalmazzák egy-egy cél megoldása érdekében.
+Ez segíti, hogy egy adott lekérdezés a keresés imperatív megvalósításához tartozó lépésektől szabadon legyen megadható.
 
-%TODO
+Az ilyen megoldásoknak azonban akad egy problémája: a használt szakterület-specifikus nyelv kifejezőereje limitálja a megfelelő találat kezelési lehetőségeket.
+Hiszen, ha a teljes nyelv képessége kimerül a keresésben, akkor az különböző találatok esetén szükséges kódot nem lehetséges megadni benne.
 
-Ennek a két problémára a dolgozatban egy általam kifejlesztett általános célú programnyelvet mutatok be, amelyben – a nyelv kialakításának köszönhetően – könnyedén lehet DSL-eket definiálni és futtatni. A nyelv fordítója LLVM technológiára épít, így akár JIT segítségével, akár teljes natív fordítással lehetővé teszi a megvalósított DSL-ben írt programok futtatását.
+Ennek a két problémának a megoldására a dolgozatban egy általam kifejlesztett általános célú programnyelvet mutatok be, amelyben -- a nyelv kialakításának köszönhetően -- könnyedén lehet \gls{DSL}-eket definiálni és futtatni.
+A nyelv fordítója LLVM technológiára épít, így akár JIT segítségével, akár teljes natív fordítással lehetővé teszi a megvalósított különböző \gls{DSL}-eket használó, a nyelvben írt programok futtatását.
 
-Ezen a nyelven belül, pedig egy olyan statikus analízis eszközt mutat be, amelyikben saját, programozható mintákat és kódot lehetséges megadni egy C és C++ ellenőrzését végző motornak, ami ennek felhasználásával teljesen személyre szabhatóvá válik.
-A saját fejlesztésű eszközökhöz, vagy egy elterjedt alternatívához képest (clang-tidy) ezt a rugalmasságot, a felhasználó számára kevesebb kóddal tudja biztosítani.
-Emiatt könnyebben lehet projekt szintű idiómák, megkötések, szabályok használatát felülvizsgálni és betartatni.
+Ezen a nyelven belül pedig egy olyan statikus analízis eszközt mutatok be, amelyikben saját, programozható mintákat és kódot lehetséges megadni egy C és C++ ellenőrzését végző motornak, ami ennek felhasználásával teljesen személyre szabhatóvá válik.
+A saját fejlesztésű eszközökhöz, vagy egy elterjedt alternatívához képest (clang-tidy) ezt a rugalmasságot a felhasználó számára kevesebb kóddal tudja biztosítani.
+Emiatt könnyebben lehet projektszintű idiómák, megkötések, szabályok használatát felülvizsgálni és betartatni.
 
 \vfill
 \selectenglish
@@ -41,8 +45,30 @@ Emiatt könnyebben lehet projekt szintű idiómák, megkötések, szabályok has
 %----------------------------------------------------------------------------
 \chapter*{Abstract}\addcontentsline{toc}{chapter}{Abstract}
 
-%TODO
-TODO TODO TODO
+Modern software development invests substantial resources into finding bugs introduced during development as early as possible.
+Alongside classic manual reviews, various automated tools assist developers in this work.
+Among these tools are compilers themselves, which are increasingly capable of pointing out bugs to developers through warnings during compilation.
+
+However, many bugs are worth searching for outside the compilation process as well.
+During development, so-called static analysis tools are used, which are independent of compilation and specialized solely for this purpose.
+Implementations of such tools exist for many languages and environments, both in free and open-source as well as commercial, licensed forms.
+Their goal is to deterministically locate patterns in the code considered incorrect or dangerous, so that they can be fixed before they actually cause erroneous behavior.
+While their advantage is that they can focus specifically on bug detection, they are often general-purpose tools that are cumbersome and inconvenient to extend with custom requirements.
+Thus, they are effective at finding generally known bugs, but they cannot easily satisfy the project-specific requirements of individual projects.
+
+Queries of this kind can be easily implemented in the form of a domain-specific language (\gls{DSL}).
+These are languages specialized for solving a specific task, having only the pieces required to achieve a given goal.
+This helps ensure that the query itself can be specified without steps required by its equivalent imperative implementation.
+
+However, such solutions have a problem: the expressive power of the domain-specific language used limits the possibilities for handling matches appropriately.
+After all, if the entire capability of the language is limited to searching, the code required for different matches cannot be specified within it.
+
+To address these two problems, in this thesis I present a general-purpose programming language I developed, in which -- thanks to the design of the language -- \gls{DSL}s can be easily defined and executed.
+The language's compiler is built on LLVM technology, enabling the execution of programs written in the language that utilize the various implemented \gls{DSL}s, either via JIT or through full native compilation.
+
+Within this language, I also present a static analysis tool in which custom, programmable patterns and code can be supplied to an engine for checking C and C++, making it fully customizable.
+Compared to custom-built tools or a widely used alternative (clang-tidy), it can provide this flexibility with less code required from the user.
+As a result, it becomes easier to review and enforce the use of project-level idioms, constraints, and rules.
 
 \vfill
 \selectthesislanguage
@@ -50,3 +76,4 @@ TODO TODO TODO
 \newcounter{romanPage}
 \setcounter{romanPage}{\value{page}}
 \stepcounter{romanPage}
+\glsresetall

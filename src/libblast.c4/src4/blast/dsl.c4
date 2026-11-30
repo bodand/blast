@@ -74,8 +74,8 @@ let +(~)/1 { |m| isnt m }
 let +is/1 \|x| x
 
 let -static_returning_node/1 { |str| { |ms hs|
-	cons 
-		cons str nil 
+	cons
+		cons str nil
 		hs
 } }
 
