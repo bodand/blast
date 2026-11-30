@@ -11,8 +11,26 @@
 %----------------------------------------------------------------------------
 \chapter*{Kivonat}\addcontentsline{toc}{chapter}{Kivonat}
 
+A modern szoftverfejlesztés sok erőforrást fektet a fejlesztés során előállított hibák mihamarabbi megtalálására.
+Ebben, a klasszikus emberi ellenőrzések mellett, különböző automatizált eszközök segítik a fejlesztők munkáját.
+Egyike ilyen eszköznek maguk a fordítóprogramok, amelyek a fordítás során egyre több hibára képesek figyelmeztetésekkel rámutatni a fejlesztő számára.
+
+Azonban sok hibát nem csak a fordítás során érdemes megkeresni.
+A fejlesztés során a fordítási folyamattól független, pusztán erre specializált ún.~statikus analízis eszközöket használnak – ilyenből létezik megvalósítás sok nyelvhez és környezethez, akár ingyenes és nyílt, akár piaci, licencelt formában.
+Ezek célja, hogy determinisztikus módon megkeressenek a kódban olyan mintákat, amelyeket helytelennek, veszélyesnek gondolnak, hogy azokat javítani lehessen még mielőtt ténylegesen hibás viselkedést okoznak.
+Bár ezek előnye, hogy célirányosan csak hibakeresésre tudnak koncentrálni, sok esetben általános eszközökről van szó, amelyek kiegészítése saját elvárásainkra nehézkes és kényelmetlen.
+Így az általánosan ismert hibákat jól megtalálják, de egyes projektek saját, projekt elvárásait nem tudják könnyedén kielégíteni.
+
+Az ilyen jellegű lekérdezéseket egy szakterület specifikus nyelv formájában lehet könnyen megvalósítani.
+Ezek olyan egy konkrét feladat megoldására specializált nyelvek, amelyek csak a szükséges elemeket tartalmazzák egy-egy cél megoldása érdekében.
+
 %TODO
-TODO TODO TODO
+
+Ennek a két problémára a dolgozatban egy általam kifejlesztett általános célú programnyelvet mutatok be, amelyben – a nyelv kialakításának köszönhetően – könnyedén lehet DSL-eket definiálni és futtatni. A nyelv fordítója LLVM technológiára épít, így akár JIT segítségével, akár teljes natív fordítással lehetővé teszi a megvalósított DSL-ben írt programok futtatását.
+
+Ezen a nyelven belül, pedig egy olyan statikus analízis eszközt mutat be, amelyikben saját, programozható mintákat és kódot lehetséges megadni egy C és C++ ellenőrzését végző motornak, ami ennek felhasználásával teljesen személyre szabhatóvá válik.
+A saját fejlesztésű eszközökhöz, vagy egy elterjedt alternatívához képest (clang-tidy) ezt a rugalmasságot, a felhasználó számára kevesebb kóddal tudja biztosítani.
+Emiatt könnyebben lehet projekt szintű idiómák, megkötések, szabályok használatát felülvizsgálni és betartatni.
 
 \vfill
 \selectenglish
