@@ -1,0 +1,5 @@
+use <std4.c4a>
+
+io_print "hello world!
+"
+
